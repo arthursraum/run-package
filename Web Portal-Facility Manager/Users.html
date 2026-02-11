@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Users - Smartlabs RunPackage</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* BODY */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    color: #1f2a44;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+/* PAGE HEADER */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1f2a44;
+    margin-bottom: 8px;
+}
+
+.page-subtitle {
+    font-size: 16px;
+    color: #666;
+}
+
+/* SEARCH AND ACTIONS */
+/* SEARCH AND ACTIONS - FIXED */
+.header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px; /* Changed from 160px */
+    justify-content: flex-end;
+    flex: 1;
+    min-width: 0;
+}
+
+.search-container {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+    max-width: 500px; /* Increased from 400px */
+}
+
+.search-bar {
+    width: 100%;
+    padding: 12px 20px 12px 45px;
+    border: 1px solid #cbd5e1;
+    border-radius: 25px;
+    font-size: 14px;
+    background: white;
+    color: #1f2a44;
+    transition: all 0.3s;
+    box-sizing: border-box; /* Added */
+}
+
+.search-bar:focus {
+    outline: none;
+    border-color: #2e4aa8;
+    box-shadow: 0 0 0 3px rgba(46, 74, 168, 0.1);
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 16px;
+    pointer-events: none; /* Added */
+}
+
+/* ADD USER BUTTON */
+.add-user-button {
+    background: #2e4aa8;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-decoration: none; /* Added for consistency */
+}
+
+.add-user-button:hover {
+    background: #1f357f;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* USERS GRID */
+.users-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+    margin-top: 30px;
+}
+
+/* USER CARD */
+.user-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.user-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border-color: #2e4aa8;
+}
+
+.user-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.user-card-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2a44;
+    margin-bottom: 4px;
+}
+
+.user-card-email {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.user-card-role {
+    background: #e9ecef;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #495057;
+    font-weight: 500;
+}
+
+/* USER CARD BODY */
+.user-card-body {
+    margin: 16px 0;
+}
+
+.user-card-project {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.project-label {
+    font-size: 12px;
+    color: #888;
+    min-width: 80px;
+}
+
+.project-value {
+    font-size: 14px;
+    color: #495057;
+    font-weight: 500;
+    background: #f8f9fa;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.user-card-microscopes {
+    margin-top: 16px;
+}
+
+.microscopes-label {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 6px;
+}
+
+.microscopes-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.microscope-tag {
+    background: #2e4aa8;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+}
+
+/* USER CARD FOOTER */
+.user-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e9ecef;
+}
+
+.user-card-meta {
+    font-size: 12px;
+    color: #888;
+}
+
+.edit-button {
+    background: #2e4aa8;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.edit-button:hover {
+    background: #1f357f;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* STATUS MESSAGE */
+.status-message {
+    padding: 20px;
+    border-radius: 8px;
+    margin: 30px 0;
+    text-align: center;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    color: #666;
+}
+
+/* NO RESULTS */
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+}
+
+.no-results-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+/* RESPONSIVE DESIGN */
+/* RESPONSIVE DESIGN - FIXED */
+@media (max-width: 1024px) {
+    .header-actions {
+        gap: 20px;
+    }
+    
+    .search-container {
+        min-width: 250px;
+        max-width: 400px;
+    }
+    
+    .users-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .header-actions {
+        gap: 15px;
+    }
+    
+    .search-container {
+        max-width: 350px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 16px;
+        margin: 20px auto;
+    }
+    
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+    
+    .page-title {
+        font-size: 24px;
+        text-align: center;
+    }
+    
+    .header-actions {
+        flex-direction: row; /* Keep horizontal on medium tablets */
+        align-items: center;
+        gap: 15px;
+        width: 100%;
+    }
+    
+    .search-container {
+        width: 100%;
+        min-width: auto;
+        max-width: none;
+        flex: 2; /* Takes more space */
+    }
+    
+    .add-user-button {
+        flex: 1; /* Takes less space */
+        min-width: 120px;
+    }
+    
+    .users-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .user-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-header {
+        gap: 16px;
+    }
+    
+    .header-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    
+    .search-container {
+        width: 100%;
+        flex: none;
+    }
+    
+    .add-user-button {
+        width: 100%;
+        flex: none;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 22px;
+    }
+    
+    .search-bar {
+        padding: 10px 16px 10px 40px;
+        font-size: 13px;
+    }
+    
+    .search-icon {
+        font-size: 14px;
+        left: 12px;
+    }
+    
+    .add-user-button {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+    
+    .user-card-name {
+        font-size: 16px;
+    }
+    
+    .user-card-email {
+        font-size: 13px;
+    }
+    
+    .user-card-project {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+    
+    .project-label {
+        min-width: auto;
+    }
+    
+    .user-card-footer {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+    }
+    
+    .user-card-meta {
+        text-align: center;
+    }
+    
+    .edit-button {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Top Navigation -->
+<div class="topnav">
+    <div class="logo">Smartlabs RunPackage</div>
+    <div class="menu">
+        <a href="Dashboard.html">Dashboard</a>
+        <a href="Projects.html">Projects</a>
+        <a href="Users.html" class="active">Users</a>
+        <a href="Microscopes.html">Microscopes</a>
+        <a href="Experiments.html">Experiments</a>
+        <a href="CreateUser.html">+ Create New User</a>
+        <a href="CreateProject.html">+ Create New Project</a>
+    </div>
+    <div class="user-badge">Facility Manager</div>
+</div>
+
+<div class="container">
+    <div class="page-header">
+        <div class="page-title">Users Management</div>
+        <div class="header-actions">
+            <div class="search-container">
+                <div class="search-icon">🔍</div>
+                <input type="text" id="userSearch" class="search-bar" placeholder="Search users by name or email...">
+            </div>
+            <button class="add-user-button" onclick="window.location.href='CreateUser.html'">
+                <span>+</span> Add User
+            </button>
+        </div>
+    </div>
+
+    <div id="usersList" class="users-grid">
+        <!-- Users will be dynamically loaded here -->
+    </div>
+
+    <div id="noResults" class="no-results" style="display: none;">
+        <div class="no-results-icon">👤</div>
+        <h3>No users found</h3>
+        <p>Try adjusting your search terms or add a new user.</p>
+    </div>
+</div>
+
+<script>
+// Sample user data
+const users = [
+    {
+        id: 1,
+        name: "John Doe",
+        email: "john.doe@example.com",
+        role: "Operator",
+        projects: ["Tumor Cell Study", "Stem Cell Imaging"], // Multiple projects
+        microscopes: ["Microscope 1", "Confocal LSM900", "Axio Observer", "Scan.Z1"], // Multiple microscopes
+        lastActive: "2024-01-15",
+        created: "2024-01-01",
+        autoSave: true,
+        requirePopup: true,
+        previewImages: true
+    },
+    {
+        id: 2,
+        name: "Jane Smith",
+        email: "jane.smith@example.com",
+        role: "Supervisor", // Changed from Facility Manager to Supervisor
+        project: "Tissue Analysis Study",
+        microscopes: ["Microscope 3", "Axio Observer"],
+        lastActive: "2024-01-14",
+        created: "2024-01-05",
+        autoSave: true,
+        requirePopup: false,
+        previewImages: true
+    },
+    {
+        id: 3,
+        name: "Robert Johnson",
+        email: "robert.j@example.com",
+        role: "Operator", // Changed from Researcher to Operator
+        project: "Stem Cell Imaging",
+        microscopes: ["Microscope 2", "Microscope 3", "Confocal LSM900"],
+        lastActive: "2024-01-13",
+        created: "2024-01-10",
+        autoSave: false,
+        requirePopup: true,
+        previewImages: false
+    },
+    {
+        id: 4,
+        name: "Maria Garcia",
+        email: "maria.g@example.com",
+        role: "Supervisor",
+        project: "Neural Network Imaging",
+        microscopes: ["Confocal LSM900", "Scan.Z1"],
+        lastActive: "2024-01-12",
+        created: "2024-01-02",
+        autoSave: true,
+        requirePopup: true,
+        previewImages: true
+    },
+    {
+        id: 5,
+        name: "David Chen",
+        email: "david.chen@example.com",
+        role: "Operator",
+        project: "Tumor Cell Study",
+        microscopes: ["Microscope 2", "Scan.Z1"],
+        lastActive: "2024-01-11",
+        created: "2024-01-08",
+        autoSave: true,
+        requirePopup: true,
+        previewImages: true
+    },
+    {
+        id: 6,
+        name: "Sarah Williams",
+        email: "sarah.w@example.com",
+        role: "Supervisor",
+        project: "Tissue Analysis Study",
+        microscopes: ["Confocal LSM900", "Axio Observer"],
+        lastActive: "2024-01-10",
+        created: "2024-01-12",
+        autoSave: false,
+        requirePopup: false,
+        previewImages: true
+    }
+];
+
+// DOM Elements
+const userSearch = document.getElementById('userSearch');
+const usersList = document.getElementById('usersList');
+const noResults = document.getElementById('noResults');
+
+// Function to render users
+function renderUsers(userArray) {
+    usersList.innerHTML = '';
+    
+    if (userArray.length === 0) {
+        noResults.style.display = 'block';
+        return;
+    }
+    
+    noResults.style.display = 'none';
+    
+    userArray.forEach(user => {
+        const userCard = document.createElement('div');
+        userCard.className = 'user-card';
+        
+        // Format date
+        const lastActive = new Date(user.lastActive).toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+        });
+        
+        // Create role badge color
+        let roleColor = '#6c757d';
+        if (user.role === 'Supervisor') roleColor = '#28a745';
+        if (user.role === 'Operator') roleColor = '#007bff';
+        
+        userCard.innerHTML = `
+    <div class="user-card-header">
+        <div>
+            <div class="user-card-name">${user.name}</div>
+            <div class="user-card-email">${user.email}</div>
+        </div>
+        <div class="user-card-role" style="background-color: ${roleColor}22; color: ${roleColor}; border: 1px solid ${roleColor}44;">
+            ${user.role}
+        </div>
+    </div>
+    
+    <div class="user-card-body">
+        <div class="user-card-project">
+            <span class="project-label">Project${user.projects && user.projects.length > 1 ? 's' : ''}:</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                ${(user.projects || [user.project]).map(project => 
+                    `<span class="project-value">${project}</span>`
+                ).join('')}
+            </div>
+        </div>
+        
+        <div class="user-card-microscopes">
+            <div class="microscopes-label">Microscopes (${user.microscopes.length}):</div>
+            <div class="microscopes-list">
+                ${user.microscopes.map(microscope => 
+                    `<div class="microscope-tag">${microscope}</div>`
+                ).join('')}
+            </div>
+        </div>
+    </div>
+    
+    <div class="user-card-footer">
+        <div class="user-card-meta">
+            Last active: ${lastActive}
+        </div>
+        <button class="edit-button" onclick="editUser(${user.id})">
+            <span>✏️</span> Edit
+        </button>
+    </div>
+`;
+        
+        usersList.appendChild(userCard);
+    });
+}
+
+// Function to edit user
+function editUser(userId) {
+    const user = users.find(u => u.id === userId);
+    if (user) {
+        // Pass user data via URL parameters
+        window.location.href = `EditUser.html?id=${user.id}&name=${encodeURIComponent(user.name)}`;
+    }
+}
+
+// Search functionality
+userSearch.addEventListener('input', () => {
+    const query = userSearch.value.toLowerCase().trim();
+    
+    if (query === '') {
+        renderUsers(users);
+        return;
+    }
+    
+    const filteredUsers = users.filter(user => 
+        user.name.toLowerCase().includes(query) ||
+        user.email.toLowerCase().includes(query) ||
+        user.role.toLowerCase().includes(query) ||
+        user.project.toLowerCase().includes(query)
+    );
+    
+    renderUsers(filteredUsers);
+});
+
+// Function to add sample user (for testing)
+function addSampleUser() {
+    const newUser = {
+        id: users.length + 1,
+        name: "New User",
+        email: "new.user@example.com",
+        role: "Operator",
+        project: "Tumor Cell Study",
+        microscopes: ["Microscope 1"],
+        lastActive: new Date().toISOString().split('T')[0],
+        created: new Date().toISOString().split('T')[0],
+        autoSave: true,
+        requirePopup: true,
+        previewImages: true
+    };
+    
+    users.unshift(newUser);
+    renderUsers(users);
+    userSearch.value = '';
+    
+    // Show success message
+    alert(`New user "${newUser.name}" added!`);
+}
+
+// Initialize with all users
+renderUsers(users);
+
+// Optional: Add keyboard shortcut for search focus
+document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        userSearch.focus();
+    }
+});
+</script>
+
+</body>
+</html>

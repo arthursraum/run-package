@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microscopes - Smartlabs RunPackage</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* BODY */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    color: #1f2a44;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+/* PAGE HEADER */
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1f2a44;
+}
+
+.page-subtitle {
+    font-size: 16px;
+    color: #666;
+    margin-top: 8px;
+}
+
+/* SEARCH */
+.search-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 24px 0;
+}
+
+.search-bar {
+    width: 100%;
+    padding: 12px 20px 12px 45px;
+    border: 1px solid #cbd5e1;
+    border-radius: 25px;
+    font-size: 14px;
+    background: white;
+    color: #1f2a44;
+    transition: all 0.3s;
+    height: 40px;
+    box-sizing: border-box;
+    line-height: 1;
+}
+
+.search-bar:focus {
+    outline: none;
+    border-color: #2e4aa8;
+    box-shadow: 0 0 0 3px rgba(46, 74, 168, 0.1);
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 16px;
+    pointer-events: none;
+}
+
+/* MICROSCOPES GRID */
+.microscopes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 30px;
+}
+
+/* MICROSCOPE CARD */
+.microscope-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.microscope-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border-color: #2e4aa8;
+}
+
+.microscope-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.microscope-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2a44;
+    margin-bottom: 4px;
+}
+
+.microscope-type {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.microscope-status {
+    background: #e9ecef;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #495057;
+    font-weight: 500;
+}
+
+.microscope-status.available {
+    background: #d4edda;
+    color: #155724;
+}
+
+.microscope-status.maintenance {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.microscope-status.offline {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* MICROSCOPE DETAILS */
+.microscope-details {
+    margin: 16px 0;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.detail-label {
+    color: #888;
+    min-width: 100px;
+    font-weight: 500;
+}
+
+.detail-value {
+    color: #495057;
+    flex: 1;
+}
+
+/* MICROSCOPE ACTIONS */
+.microscope-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e9ecef;
+}
+
+.action-button {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    background: white;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.action-button:hover {
+    background: #f8f9fa;
+    border-color: #2e4aa8;
+    color: #2e4aa8;
+}
+
+/* AVAILABILITY BADGE */
+.availability-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+    margin-top: 8px;
+}
+
+.availability-available {
+    background: #d4edda;
+    color: #155724;
+}
+
+.availability-unavailable {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* NO RESULTS */
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+}
+
+.no-results-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+/* OPERATOR STATS */
+.operator-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid #e5e7eb;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2e4aa8;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* OPERATOR PROFILE */
+.operator-profile {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.operator-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #2e4aa8;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.operator-info h3 {
+    margin: 0 0 4px 0;
+    color: #1f2a44;
+    font-size: 18px;
+}
+
+.operator-info p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 16px;
+        margin: 20px auto;
+    }
+    
+    .topnav {
+        padding: 12px 16px;
+    }
+    
+    .menu {
+        gap: 8px;
+    }
+    
+    .menu a {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+    
+    .microscopes-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .search-container {
+        max-width: 100%;
+    }
+    
+    .operator-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .operator-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .operator-profile {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Top Navigation -->
+<div class="topnav">
+    <div class="logo">Smartlabs RunPackage</div>
+    <div class="menu">
+        <a href="Dashboard.html">Projects</a>
+        <a href="Experiments.html">Experiments</a>
+        <a href="Microscopes.html" class="active">Microscopes</a>
+        <a href="Data.html">Data</a>
+    </div>
+    <div class="user-badge">Supervisor: Adam West</div>
+</div>
+
+<div class="container">
+    <!-- Operator Profile -->
+    <div class="operator-profile">
+        <div class="operator-avatar">JD</div>
+        <div class="operator-info">
+            <h3>Microscopes Available</h3>
+            <p>View available microscopes for your projects</p>
+        </div>
+    </div>
+
+    <!-- Operator Stats -->
+    <div class="operator-stats">
+        <div class="stat-card">
+            <div class="stat-value" id="availableMicroscopes">0</div>
+            <div class="stat-label">Available</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="totalMicroscopes">0</div>
+            <div class="stat-label">Total Microscopes</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="recentlyUsed">0</div>
+            <div class="stat-label">Recently Used</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="maintenance">0</div>
+            <div class="stat-label">Under Maintenance</div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <div class="page-title">Microscopes</div>
+            <div class="page-subtitle">View available microscopy equipment for your projects</div>
+        </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-container">
+        <div class="search-icon">🔍</div>
+        <input type="text" id="microscopeSearch" class="search-bar" placeholder="Search microscopes...">
+    </div>
+
+    <!-- Microscopes Grid -->
+    <div id="microscopesList" class="microscopes-grid">
+        <!-- Microscopes will be dynamically loaded here -->
+    </div>
+
+    <div id="noResults" class="no-results" style="display: none;">
+        <div class="no-results-icon">🔬</div>
+        <h3>No microscopes found</h3>
+        <p>Try adjusting your search terms.</p>
+    </div>
+</div>
+
+<script>
+// Operator-specific microscope data
+const operatorMicroscopes = [
+    {
+        id: 1,
+        name: "ZEISS LSM 900",
+        type: "Confocal",
+        manufacturer: "ZEISS",
+        model: "LSM 900",
+        location: "Imaging Room 101",
+        status: "available",
+        description: "ZEISS LSM 900 with Airyscan 2 detector. High-resolution confocal microscope ideal for live cell imaging.",
+        resolution: "2048x2048 pixels, 0.2 μm",
+        calibrationDate: "2024-01-15",
+        lastUsed: "2024-02-10",
+        operatorUseCount: 8,
+        isRecentUse: true,
+        capabilities: ["Live cell imaging", "Multichannel", "Time-lapse", "Z-stack"]
+    },
+    {
+        id: 2,
+        name: "ZEISS Axio Observer 7",
+        type: "Widefield",
+        manufacturer: "ZEISS",
+        model: "Axio Observer 7",
+        location: "Main Lab",
+        status: "available",
+        description: "ZEISS inverted microscope for cell culture observation. Equipped with DIC and phase contrast.",
+        resolution: "1388x1040 pixels, 0.4 μm",
+        calibrationDate: "2024-01-10",
+        lastUsed: "2024-02-12",
+        operatorUseCount: 12,
+        isRecentUse: true,
+        capabilities: ["Phase contrast", "DIC", "Brightfield", "Long-term culture"]
+    },
+    {
+        id: 3,
+        name: "ZEISS Elyra 7",
+        type: "Super-resolution",
+        manufacturer: "ZEISS",
+        model: "Elyra 7",
+        location: "Advanced Imaging Suite",
+        status: "available",
+        description: "ZEISS super-resolution microscope with Lattice SIM². Capable of 60 nm resolution.",
+        resolution: "4096x4096 pixels, 0.1 μm",
+        calibrationDate: "2024-02-01",
+        lastUsed: "2024-02-15",
+        operatorUseCount: 3,
+        isRecentUse: true,
+        capabilities: ["Super-resolution", "SIM", "TIRF", "3D reconstruction"]
+    },
+    {
+        id: 4,
+        name: "ZEISS Lightsheet 7",
+        type: "Light Sheet",
+        manufacturer: "ZEISS",
+        model: "Lightsheet 7",
+        location: "Developmental Biology Lab",
+        status: "available",
+        description: "ZEISS light sheet microscope for gentle, fast 3D imaging of large samples.",
+        resolution: "2048x2048 pixels, 0.5 μm",
+        calibrationDate: "2024-01-30",
+        lastUsed: "2024-02-08",
+        operatorUseCount: 5,
+        isRecentUse: false,
+        capabilities: ["3D imaging", "Live samples", "Large volumes", "Gentle illumination"]
+    },
+    {
+        id: 5,
+        name: "ZEISS Axio Imager",
+        type: "Fluorescence",
+        manufacturer: "ZEISS",
+        model: "Axio Imager M2",
+        location: "Room 203",
+        status: "maintenance",
+        description: "ZEISS upright fluorescence microscope for materials and life science research.",
+        resolution: "1920x1200 pixels, 0.3 μm",
+        calibrationDate: "2023-12-20",
+        lastUsed: "2024-02-05",
+        operatorUseCount: 6,
+        isRecentUse: false,
+        capabilities: ["Fluorescence", "Reflected light", "Transmitted light", "Polarization"]
+    },
+    {
+        id: 6,
+        name: "ZEISS Cell Observer",
+        type: "Live Cell Imaging",
+        manufacturer: "ZEISS",
+        model: "Cell Observer",
+        location: "Cell Culture Facility",
+        status: "offline",
+        description: "ZEISS automated live cell imaging system with environmental control. Currently offline for upgrades.",
+        resolution: "1920x1080 pixels, 0.4 μm",
+        calibrationDate: "2023-11-15",
+        lastUsed: "2024-01-20",
+        operatorUseCount: 15,
+        isRecentUse: false,
+        capabilities: ["Environmental control", "Automation", "Multi-well plates", "Time-lapse"]
+    },
+    {
+        id: 7,
+        name: "ZEISS SteREO Discovery",
+        type: "Stereomicroscope",
+        manufacturer: "ZEISS",
+        model: "SteREO Discovery.V8",
+        location: "Dissection Room",
+        status: "available",
+        description: "ZEISS high-resolution stereomicroscope for dissection and documentation.",
+        resolution: "5120x3840 pixels, 5 μm",
+        calibrationDate: "2024-01-05",
+        lastUsed: "2024-02-14",
+        operatorUseCount: 4,
+        isRecentUse: true,
+        capabilities: ["Macro imaging", "Dissection", "Documentation", "Large samples"]
+    },
+    {
+        id: 8,
+        name: "ZEISS Primostar",
+        type: "Inverted",
+        manufacturer: "ZEISS",
+        model: "Primostar 3",
+        location: "Teaching Lab",
+        status: "available",
+        description: "ZEISS entry-level inverted microscope for education and routine applications.",
+        resolution: "1280x1024 pixels, 0.8 μm",
+        calibrationDate: "2024-01-25",
+        lastUsed: "2024-02-13",
+        operatorUseCount: 2,
+        isRecentUse: true,
+        capabilities: ["Basic imaging", "Phase contrast", "Education", "Routine checks"]
+    }
+];
+
+// Operator's recent usage
+const operatorRecentUsage = [
+    { microscopeId: 2, date: "2024-02-15", experiment: "Migration Rate Analysis" },
+    { microscopeId: 1, date: "2024-02-14", experiment: "Drug Response Study" },
+    { microscopeId: 3, date: "2024-02-13", experiment: "Super-resolution Test" },
+    { microscopeId: 7, date: "2024-02-12", experiment: "Sample Dissection" }
+];
+
+// DOM Elements
+const microscopeSearch = document.getElementById('microscopeSearch');
+const microscopesList = document.getElementById('microscopesList');
+const noResults = document.getElementById('noResults');
+const availableMicroscopesEl = document.getElementById('availableMicroscopes');
+const totalMicroscopesEl = document.getElementById('totalMicroscopes');
+const recentlyUsedEl = document.getElementById('recentlyUsed');
+const maintenanceEl = document.getElementById('maintenance');
+
+// Function to render microscopes
+function renderMicroscopes(microscopeArray) {
+    microscopesList.innerHTML = '';
+    
+    if (microscopeArray.length === 0) {
+        noResults.style.display = 'block';
+        return;
+    }
+    
+    noResults.style.display = 'none';
+    
+    microscopeArray.forEach(microscope => {
+        const microscopeCard = document.createElement('div');
+        microscopeCard.className = 'microscope-card';
+        
+        // Format dates
+        const calibrationDate = microscope.calibrationDate ? 
+            new Date(microscope.calibrationDate).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            }) : 'Not calibrated';
+        
+        const lastUsed = microscope.lastUsed ? 
+            new Date(microscope.lastUsed).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            }) : 'Never used';
+        
+        // Status badge color
+        let statusClass = 'microscope-status';
+        if (microscope.status === 'available') statusClass += ' available';
+        else if (microscope.status === 'maintenance') statusClass += ' maintenance';
+        else if (microscope.status === 'offline') statusClass += ' offline';
+        
+        let statusText = microscope.status.charAt(0).toUpperCase() + microscope.status.slice(1);
+        
+        // Check if operator has recently used this microscope
+        const recentUsage = operatorRecentUsage.find(usage => usage.microscopeId === microscope.id);
+        const isRecent = microscope.isRecentUse;
+        const useCount = microscope.operatorUseCount || 0;
+        
+        // Availability badge
+        const availabilityClass = microscope.status === 'available' ? 'availability-available' : 'availability-unavailable';
+        const availabilityText = microscope.status === 'available' ? 'Available for use' : 'Not available';
+        
+        // Create capabilities list
+        const capabilitiesList = microscope.capabilities ? 
+            microscope.capabilities.map(cap => `<span style="display: inline-block; background: #e5e7eb; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin: 2px; color: #4b5563;">${cap}</span>`).join('') : '';
+        
+        microscopeCard.innerHTML = `
+            <div class="microscope-header">
+                <div>
+                    <div class="microscope-name">${microscope.name}</div>
+                    <div class="microscope-type">${microscope.type} Microscope</div>
+                </div>
+                <div class="${statusClass}">${statusText}</div>
+            </div>
+            
+            <div class="microscope-details">
+                <div class="detail-row">
+                    <span class="detail-label">Model:</span>
+                    <span class="detail-value">${microscope.model}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Location:</span>
+                    <span class="detail-value">${microscope.location}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Resolution:</span>
+                    <span class="detail-value">${microscope.resolution}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Last Calibration:</span>
+                    <span class="detail-value">${calibrationDate}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Your Usage:</span>
+                    <span class="detail-value">
+                        ${useCount} time${useCount !== 1 ? 's' : ''}
+                        ${isRecent ? ' (Recently used)' : ''}
+                    </span>
+                </div>
+            </div>
+            
+            ${microscope.description ? `
+                <div style="font-size: 13px; color: #666; margin: 12px 0; line-height: 1.5; padding: 10px; background: #f8f9fa; border-radius: 6px;">
+                    ${microscope.description}
+                </div>
+            ` : ''}
+            
+            ${capabilitiesList ? `
+                <div style="margin: 12px 0;">
+                    <div style="font-size: 12px; color: #888; margin-bottom: 4px; font-weight: 500;">Capabilities:</div>
+                    <div>${capabilitiesList}</div>
+                </div>
+            ` : ''}
+            
+            <div style="margin-top: 16px;">
+                <span class="availability-badge ${availabilityClass}">${availabilityText}</span>
+            </div>
+            
+            ${recentUsage ? `
+                <div style="margin-top: 12px; padding: 8px 12px; background: #f0f9ff; border-radius: 6px; border: 1px solid #e0f2fe;">
+                    <div style="font-size: 12px; color: #0c4a6e; font-weight: 500;">Your Recent Usage</div>
+                    <div style="font-size: 11px; color: #475569; margin-top: 2px;">
+                        ${recentUsage.date}: ${recentUsage.experiment}
+                    </div>
+                </div>
+            ` : ''}
+        `;
+        
+        microscopesList.appendChild(microscopeCard);
+    });
+}
+
+// Function to update operator statistics
+function updateOperatorStats() {
+    const available = operatorMicroscopes.filter(m => m.status === 'available').length;
+    const total = operatorMicroscopes.length;
+    const recentlyUsed = operatorRecentUsage.length;
+    const maintenance = operatorMicroscopes.filter(m => m.status === 'maintenance').length;
+    
+    availableMicroscopesEl.textContent = available;
+    totalMicroscopesEl.textContent = total;
+    recentlyUsedEl.textContent = recentlyUsed;
+    maintenanceEl.textContent = maintenance;
+}
+
+// Search functionality
+microscopeSearch.addEventListener('input', () => {
+    const query = microscopeSearch.value.toLowerCase().trim();
+    
+    if (query === '') {
+        renderMicroscopes(operatorMicroscopes);
+        return;
+    }
+    
+    const filteredMicroscopes = operatorMicroscopes.filter(microscope => 
+        microscope.name.toLowerCase().includes(query) ||
+        microscope.type.toLowerCase().includes(query) ||
+        microscope.model.toLowerCase().includes(query) ||
+        microscope.location.toLowerCase().includes(query) ||
+        microscope.description.toLowerCase().includes(query) ||
+        (microscope.capabilities && microscope.capabilities.some(cap => cap.toLowerCase().includes(query)))
+    );
+    
+    renderMicroscopes(filteredMicroscopes);
+});
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    updateOperatorStats();
+    renderMicroscopes(operatorMicroscopes);
+    
+    // Keyboard shortcut for search focus
+    document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+            e.preventDefault();
+            microscopeSearch.focus();
+        }
+    });
+});
+</script>
+
+</body>
+</html>

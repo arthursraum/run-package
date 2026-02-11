@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data - Smartlabs RunPackage</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* DATA PAGE STYLES */
+.data-header {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e5e7eb;
+}
+
+.data-title-bar {
+    margin-bottom: 20px;
+}
+
+.data-main-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1f2a44;
+    margin: 0;
+}
+
+/* OPERATOR STATS */
+.operator-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid #e5e7eb;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2e4aa8;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* SEARCH AND FILTER */
+.search-filter-container {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.search-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 300px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 16px 12px 40px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    transition: all 0.2s;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #2e4aa8;
+    box-shadow: 0 0 0 3px rgba(46, 74, 168, 0.1);
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+}
+
+.filter-select {
+    padding: 12px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    color: #1f2a44;
+    min-width: 200px;
+    cursor: pointer;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: #2e4aa8;
+}
+
+/* DATA TIMELINE */
+.data-timeline {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e5e7eb;
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.timeline-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2a44;
+    margin: 0;
+}
+
+/* TIMELINE ITEMS */
+.timeline-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    transition: all 0.2s;
+}
+
+.timeline-item:hover {
+    background: #f1f5f9;
+    border-color: #2e4aa8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(46, 74, 168, 0.1);
+}
+
+/* Timeline item icon */
+.timeline-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.timeline-icon.acquisition {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.timeline-icon.analysis {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.timeline-icon.report {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* Timeline content */
+.timeline-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.timeline-content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.timeline-item-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1f2a44;
+    margin: 0;
+}
+
+.timeline-time {
+    font-size: 12px;
+    color: #9ca3af;
+    white-space: nowrap;
+}
+
+.timeline-project {
+    display: inline-block;
+    font-size: 12px;
+    padding: 2px 8px;
+    background: #e0e7ff;
+    color: #3730a3;
+    border-radius: 4px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.timeline-details {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.timeline-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.timeline-detail-label {
+    font-size: 11px;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.timeline-detail-value {
+    font-size: 14px;
+    color: #1f2a44;
+    font-weight: 500;
+}
+
+/* Timeline operator info */
+.timeline-operator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.operator-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #2e4aa8;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.operator-name {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.operator-name.self {
+    color: #2e4aa8;
+    font-weight: 500;
+}
+
+/* Timeline actions */
+.timeline-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.timeline-action {
+    padding: 6px 12px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+}
+
+.timeline-action:hover {
+    background: #f1f5f9;
+    border-color: #2e4aa8;
+    color: #2e4aa8;
+}
+
+.action-view {
+    background: #dbeafe;
+    color: #1e40af;
+    border-color: #dbeafe;
+}
+
+.action-view:hover {
+    background: #bfdbfe;
+    border-color: #bfdbfe;
+    color: #1e40af;
+}
+
+.action-download {
+    background: #d1fae5;
+    color: #065f46;
+    border-color: #d1fae5;
+}
+
+.action-download:hover {
+    background: #a7f3d0;
+    border-color: #a7f3d0;
+    color: #065f46;
+}
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #9ca3af;
+}
+
+.empty-state-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-state-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.empty-state-subtitle {
+    font-size: 14px;
+    color: #9ca3af;
+}
+
+/* BACK BUTTON */
+.back-to-dashboard {
+    margin-bottom: 24px;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.back-button:hover {
+    background: #f8fafc;
+    border-color: #2e4aa8;
+    color: #2e4aa8;
+    transform: translateY(-1px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .search-filter-container {
+        flex-direction: column;
+    }
+    
+    .search-wrapper {
+        min-width: 0;
+    }
+    
+    .filter-select {
+        min-width: 0;
+    }
+    
+    .timeline-item {
+        flex-direction: column;
+    }
+    
+    .timeline-content-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .timeline-details {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .operator-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .data-header {
+        padding: 20px;
+    }
+    
+    .data-timeline {
+        padding: 20px;
+    }
+    
+    .timeline-item {
+        padding: 12px;
+    }
+    
+    .operator-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .timeline-actions {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Top Navigation -->
+<div class="topnav">
+    <div class="logo">Smartlabs RunPackage</div>
+    <div class="menu">
+        <a href="Dashboard.html">Projects</a>
+        <a href="Experiments.html">Experiments</a>
+        <a href="Microscopes.html">Microscopes</a>
+        <a href="Data.html" class="active">Data</a>
+    </div>
+    <div class="user-badge">Supervisor: Adam West</div>
+</div>
+
+<div class="container">
+    <!-- Back to Dashboard Button -->
+    <div class="back-to-dashboard">
+        <button class="back-button" onclick="location.href='Dashboard.html'">
+            <span>←</span> Back to Dashboard
+        </button>
+    </div>
+
+    <!-- Data Header -->
+    <div class="data-header">
+        <div class="data-title-bar">
+            <div>
+                <h1 class="data-main-title">Data Overview</h1>
+                <p class="page-subtitle">Acquisitions and analysis from all projects (newest first)</p>
+            </div>
+        </div>
+
+        <!-- Operator Statistics -->
+        <div class="operator-stats">
+            <div class="stat-card">
+                <div class="stat-value" id="totalAcquisitions">0</div>
+                <div class="stat-label">Total Acquisitions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalAnalysis">0</div>
+                <div class="stat-label">Analysis Files</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="myAcquisitions">0</div>
+                <div class="stat-label">My Acquisitions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="recentData">0</div>
+                <div class="stat-label">Last 7 Days</div>
+            </div>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="search-filter-container">
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" class="search-input" 
+                       placeholder="Search data..." autocomplete="off">
+            </div>
+            <select id="dataTypeFilter" class="filter-select">
+                <option value="all">All Data Types</option>
+                <option value="acquisition">Acquisitions</option>
+                <option value="analysis">Analysis</option>
+                <option value="report">Reports</option>
+            </select>
+            <select id="projectFilter" class="filter-select">
+                <option value="all">All Projects</option>
+                <option value="Tumor Cell Study">Tumor Cell Study</option>
+                <option value="Tissue Analysis Study">Tissue Analysis Study</option>
+                <option value="Stem Cell Imaging">Stem Cell Imaging</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Data Timeline -->
+    <div class="data-timeline">
+        <div class="timeline-header">
+            <h3 class="timeline-title">Recent Data Activity</h3>
+            <span style="font-size: 14px; color: #6b7280;" id="timelineCount">0 items</span>
+        </div>
+
+        <!-- Timeline Items -->
+        <div id="timelineItems" class="timeline-items">
+            <!-- Timeline items will be loaded here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-state-icon">📊</div>
+            <h3 class="empty-state-title">No data found</h3>
+            <p class="empty-state-subtitle">Try adjusting your search or filters</p>
+        </div>
+    </div>
+</div>
+
+<script>
+// Sample data combining acquisitions and analysis from all projects
+const dataTimeline = [
+    // Tumor Cell Study
+    {
+        id: 1,
+        type: "acquisition",
+        title: "Drug Response Acquisition",
+        project: "Tumor Cell Study",
+        experiment: "Drug Response Study",
+        operator: "Maria Garcia",
+        operatorInitials: "MG",
+        isSelf: false,
+        microscope: "ZEISS Axio Observer 7",
+        dateTime: "2024-02-15 14:30:00",
+        relativeTime: "2 hours ago",
+        size: "128.7 MB",
+        fileType: "TIFF stack",
+        description: "Time-lapse imaging of tumor cell response to new drug candidates",
+        action: "download"
+    },
+    {
+        id: 2,
+        type: "analysis",
+        title: "Migration Rate Analysis",
+        project: "Tumor Cell Study",
+        experiment: "Migration Rate Analysis",
+        operator: "John Doe",
+        operatorInitials: "JD",
+        isSelf: true,
+        software: "ImageJ/Fiji",
+        dateTime: "2024-02-15 13:45:00",
+        relativeTime: "3 hours ago",
+        size: "45.3 MB",
+        fileType: "CSV + PDF",
+        description: "Analysis of tumor cell migration rates under different conditions",
+        action: "view"
+    },
+    {
+        id: 3,
+        type: "acquisition",
+        title: "Metastasis Tracking",
+        project: "Tumor Cell Study",
+        experiment: "Metastasis Tracking",
+        operator: "Robert Johnson",
+        operatorInitials: "RJ",
+        isSelf: false,
+        microscope: "ZEISS Elyra 7",
+        dateTime: "2024-02-15 11:15:00",
+        relativeTime: "5 hours ago",
+        size: "320.5 MB",
+        fileType: "Super-resolution stack",
+        description: "Tracking metastatic cell movement using super-resolution imaging",
+        action: "download"
+    },
+    // Tissue Analysis Study
+    {
+        id: 4,
+        type: "acquisition",
+        title: "Tissue Microarray Scan",
+        project: "Tissue Analysis Study",
+        experiment: "High-Throughput Tissue Analysis",
+        operator: "Sarah Williams",
+        operatorInitials: "SW",
+        isSelf: false,
+        microscope: "ZEISS Axio Scan.Z1",
+        dateTime: "2024-02-14 16:20:00",
+        relativeTime: "1 day ago",
+        size: "205.5 MB",
+        fileType: "TIFF montage",
+        description: "Automated slide scanning for tissue microarray analysis",
+        action: "download"
+    },
+    {
+        id: 5,
+        type: "analysis",
+        title: "Tissue Analysis Report",
+        project: "Tissue Analysis Study",
+        experiment: "High-Throughput Tissue Analysis",
+        operator: "Sarah Williams",
+        operatorInitials: "SW",
+        isSelf: false,
+        software: "CellProfiler + R",
+        dateTime: "2024-02-14 14:30:00",
+        relativeTime: "1 day ago",
+        size: "18.2 MB",
+        fileType: "PDF + Excel",
+        description: "Statistical analysis of tissue microarray results",
+        action: "view"
+    },
+    // Stem Cell Imaging
+    {
+        id: 6,
+        type: "acquisition",
+        title: "Stem Cell Time Series",
+        project: "Stem Cell Imaging",
+        experiment: "Stem Cell Time Series",
+        operator: "David Chen",
+        operatorInitials: "DC",
+        isSelf: false,
+        microscope: "ZEISS LSM 980",
+        dateTime: "2024-02-14 10:45:00",
+        relativeTime: "1 day ago",
+        size: "890.3 MB",
+        fileType: "Time-lapse series",
+        description: "Long-term live imaging of stem cell differentiation",
+        action: "download"
+    },
+    {
+        id: 7,
+        type: "analysis",
+        title: "Differentiation Analysis",
+        project: "Stem Cell Imaging",
+        experiment: "Stem Cell Time Series",
+        operator: "David Chen",
+        operatorInitials: "DC",
+        isSelf: false,
+        software: "Imaris + MATLAB",
+        dateTime: "2024-02-13 15:20:00",
+        relativeTime: "2 days ago",
+        size: "156.7 MB",
+        fileType: "MAT + PNG",
+        description: "3D tracking and analysis of stem cell differentiation patterns",
+        action: "view"
+    },
+    // More data entries
+    {
+        id: 8,
+        type: "acquisition",
+        title: "3D Invasion Assay",
+        project: "Tumor Cell Study",
+        experiment: "3D Invasion Assay",
+        operator: "John Doe",
+        operatorInitials: "JD",
+        isSelf: true,
+        microscope: "ZEISS Lightsheet 7",
+        dateTime: "2024-02-13 13:40:00",
+        relativeTime: "2 days ago",
+        size: "450.8 MB",
+        fileType: "3D volume",
+        description: "3D imaging of tumor cell invasion in collagen matrices",
+        action: "download"
+    },
+    {
+        id: 9,
+        type: "report",
+        title: "Weekly Project Report",
+        project: "Tumor Cell Study",
+        experiment: "All Experiments",
+        operator: "Maria Garcia",
+        operatorInitials: "MG",
+        isSelf: false,
+        software: "LaTeX",
+        dateTime: "2024-02-13 11:00:00",
+        relativeTime: "2 days ago",
+        size: "8.4 MB",
+        fileType: "PDF",
+        description: "Weekly progress report summarizing all experiments",
+        action: "view"
+    },
+    {
+        id: 10,
+        type: "acquisition",
+        title: "Angiogenesis Imaging",
+        project: "Tumor Cell Study",
+        experiment: "Angiogenesis Study",
+        operator: "Sarah Williams",
+        operatorInitials: "SW",
+        isSelf: false,
+        microscope: "ZEISS LSM 900",
+        dateTime: "2024-02-12 09:15:00",
+        relativeTime: "3 days ago",
+        size: "76.8 MB",
+        fileType: "Multichannel TIFF",
+        description: "Multichannel fluorescence imaging of tumor-induced angiogenesis",
+        action: "download"
+    },
+    {
+        id: 11,
+        type: "analysis",
+        title: "Vessel Quantification",
+        project: "Tumor Cell Study",
+        experiment: "Angiogenesis Study",
+        operator: "John Doe",
+        operatorInitials: "JD",
+        isSelf: true,
+        software: "AngioTool + Python",
+        dateTime: "2024-02-12 08:30:00",
+        relativeTime: "3 days ago",
+        size: "34.2 MB",
+        fileType: "CSV + Images",
+        description: "Quantification of blood vessel formation and branching",
+        action: "view"
+    },
+    {
+        id: 12,
+        type: "acquisition",
+        title: "Live Cell Migration",
+        project: "Tumor Cell Study",
+        experiment: "Migration Rate Analysis",
+        operator: "John Doe",
+        operatorInitials: "JD",
+        isSelf: true,
+        microscope: "ZEISS LSM 900",
+        dateTime: "2024-02-11 16:45:00",
+        relativeTime: "4 days ago",
+        size: "52.4 MB",
+        fileType: "Time-lapse",
+        description: "Live cell imaging of tumor cell migration",
+        action: "download"
+    }
+];
+
+// Current operator
+const currentOperator = {
+    id: 1,
+    name: "John Doe",
+    initials: "JD"
+};
+
+// DOM Elements
+const searchInput = document.getElementById('searchInput');
+const dataTypeFilter = document.getElementById('dataTypeFilter');
+const projectFilter = document.getElementById('projectFilter');
+const timelineItems = document.getElementById('timelineItems');
+const emptyState = document.getElementById('emptyState');
+const timelineCount = document.getElementById('timelineCount');
+const totalAcquisitionsEl = document.getElementById('totalAcquisitions');
+const totalAnalysisEl = document.getElementById('totalAnalysis');
+const myAcquisitionsEl = document.getElementById('myAcquisitions');
+const recentDataEl = document.getElementById('recentData');
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    updateStatistics();
+    renderTimeline(dataTimeline);
+    
+    // Set up event listeners
+    searchInput.addEventListener('input', filterTimeline);
+    dataTypeFilter.addEventListener('change', filterTimeline);
+    projectFilter.addEventListener('change', filterTimeline);
+    
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+        // Ctrl/Cmd + F to focus search
+        if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+            e.preventDefault();
+            searchInput.focus();
+        }
+        
+        // Ctrl/Cmd + 1-4 for filter shortcuts
+        if ((e.ctrlKey || e.metaKey) && e.key >= '1' && e.key <= '4') {
+            e.preventDefault();
+            const filters = ['all', 'acquisition', 'analysis', 'report'];
+            const index = parseInt(e.key) - 1;
+            if (index < filters.length) {
+                dataTypeFilter.value = filters[index];
+                filterTimeline();
+            }
+        }
+    });
+});
+
+// Update statistics
+function updateStatistics() {
+    const totalAcquisitions = dataTimeline.filter(item => item.type === 'acquisition').length;
+    const totalAnalysis = dataTimeline.filter(item => item.type === 'analysis' || item.type === 'report').length;
+    const myAcquisitions = dataTimeline.filter(item => 
+        item.type === 'acquisition' && item.operatorInitials === currentOperator.initials
+    ).length;
+    
+    // Count data from last 7 days
+    const sevenDaysAgo = new Date();
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+    const recentData = dataTimeline.filter(item => {
+        const itemDate = new Date(item.dateTime);
+        return itemDate >= sevenDaysAgo;
+    }).length;
+    
+    totalAcquisitionsEl.textContent = totalAcquisitions;
+    totalAnalysisEl.textContent = totalAnalysis;
+    myAcquisitionsEl.textContent = myAcquisitions;
+    recentDataEl.textContent = recentData;
+}
+
+// Render timeline
+function renderTimeline(items) {
+    timelineItems.innerHTML = '';
+    
+    if (items.length === 0) {
+        emptyState.style.display = 'block';
+        timelineCount.textContent = '0 items';
+        return;
+    }
+    
+    emptyState.style.display = 'none';
+    timelineCount.textContent = `${items.length} item${items.length !== 1 ? 's' : ''}`;
+    
+    // Sort by date (newest first)
+    const sortedItems = [...items].sort((a, b) => 
+        new Date(b.dateTime) - new Date(a.dateTime)
+    );
+    
+    sortedItems.forEach(item => {
+        const timelineItem = document.createElement('div');
+        timelineItem.className = 'timeline-item';
+        
+        // Set icon based on type
+        let iconClass = '';
+        let iconChar = '';
+        switch(item.type) {
+            case 'acquisition':
+                iconClass = 'acquisition';
+                iconChar = '🖼️';
+                break;
+            case 'analysis':
+                iconClass = 'analysis';
+                iconChar = '📊';
+                break;
+            case 'report':
+                iconClass = 'report';
+                iconChar = '📋';
+                break;
+        }
+        
+        // Create action button
+        let actionButton = '';
+        if (item.action === 'download') {
+            actionButton = `<button class="timeline-action action-download" onclick="downloadData('${item.id}')">
+                <span>⬇️</span> Download
+            </button>`;
+        } else if (item.action === 'view') {
+            actionButton = `<button class="timeline-action action-view" onclick="viewData('${item.id}')">
+                <span>👁️</span> View
+            </button>`;
+        }
+        
+        timelineItem.innerHTML = `
+            <div class="timeline-icon ${iconClass}">
+                ${iconChar}
+            </div>
+            
+            <div class="timeline-content">
+                <div class="timeline-content-header">
+                    <h4 class="timeline-item-title">${item.title}</h4>
+                    <span class="timeline-time">${item.relativeTime}</span>
+                </div>
+                
+                <span class="timeline-project">${item.project}</span>
+                
+                <div class="timeline-details">
+                    <div class="timeline-detail">
+                        <div class="timeline-detail-label">Experiment</div>
+                        <div class="timeline-detail-value">${item.experiment}</div>
+                    </div>
+                    
+                    <div class="timeline-detail">
+                        <div class="timeline-detail-label">Type</div>
+                        <div class="timeline-detail-value">
+                            ${item.type === 'acquisition' ? 'Acquisition' : 
+                              item.type === 'analysis' ? 'Analysis' : 'Report'}
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-detail">
+                        <div class="timeline-detail-label">Size</div>
+                        <div class="timeline-detail-value">${item.size}</div>
+                    </div>
+                    
+                    ${item.type === 'acquisition' ? `
+                        <div class="timeline-detail">
+                            <div class="timeline-detail-label">Microscope</div>
+                            <div class="timeline-detail-value">${item.microscope}</div>
+                        </div>
+                    ` : `
+                        <div class="timeline-detail">
+                            <div class="timeline-detail-label">Software</div>
+                            <div class="timeline-detail-value">${item.software}</div>
+                        </div>
+                    `}
+                </div>
+                
+                <p style="font-size: 13px; color: #6b7280; margin: 8px 0; line-height: 1.5;">
+                    ${item.description}
+                </p>
+                
+                <div class="timeline-operator">
+                    <div class="operator-avatar">${item.operatorInitials}</div>
+                    <span class="operator-name ${item.isSelf ? 'self' : ''}">
+                        ${item.operator} ${item.isSelf ? '(You)' : ''}
+                    </span>
+                </div>
+                
+                ${actionButton ? `
+                    <div class="timeline-actions">
+                        ${actionButton}
+                    </div>
+                ` : ''}
+            </div>
+        `;
+        
+        timelineItems.appendChild(timelineItem);
+    });
+}
+
+// Filter timeline
+function filterTimeline() {
+    const searchTerm = searchInput.value.toLowerCase().trim();
+    const typeFilter = dataTypeFilter.value;
+    const projectFilterValue = projectFilter.value;
+    
+    const filtered = dataTimeline.filter(item => {
+        // Filter by type
+        if (typeFilter !== 'all' && item.type !== typeFilter) {
+            return false;
+        }
+        
+        // Filter by project
+        if (projectFilterValue !== 'all' && item.project !== projectFilterValue) {
+            return false;
+        }
+        
+        // Filter by search term
+        if (searchTerm) {
+            const searchableText = `${item.title} ${item.project} ${item.experiment} ${item.description} ${item.operator} ${item.microscope || ''} ${item.software || ''}`.toLowerCase();
+            return searchableText.includes(searchTerm);
+        }
+        
+        return true;
+    });
+    
+    renderTimeline(filtered);
+}
+
+// Download data
+function downloadData(itemId) {
+    const item = dataTimeline.find(i => i.id.toString() === itemId);
+    if (item) {
+        alert(`Downloading: ${item.title}\nFile: ${item.fileType}\nSize: ${item.size}`);
+        // In a real app, this would trigger a file download
+    }
+}
+
+// View data
+function viewData(itemId) {
+    const item = dataTimeline.find(i => i.id.toString() === itemId);
+    if (item) {
+        const modalContent = `
+            <div style="padding: 20px;">
+                <h3 style="margin-bottom: 16px;">${item.title}</h3>
+                
+                <div style="background: #f8fafc; padding: 16px; border-radius: 8px; margin-bottom: 16px;">
+                    <div style="display: grid; gap: 12px;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #6b7280;">Project:</span>
+                            <span style="font-weight: 500;">${item.project}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #6b7280;">Experiment:</span>
+                            <span style="font-weight: 500;">${item.experiment}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #6b7280;">Operator:</span>
+                            <span style="font-weight: 500;">${item.operator} ${item.isSelf ? '(You)' : ''}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #6b7280;">Date & Time:</span>
+                            <span style="font-weight: 500;">${formatDateTime(item.dateTime)}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #6b7280;">Size:</span>
+                            <span style="font-weight: 500;">${item.size}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #6b7280;">File Type:</span>
+                            <span style="font-weight: 500;">${item.fileType}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 16px;">
+                    <div style="font-weight: 500; color: #1f2a44; margin-bottom: 8px;">Description:</div>
+                    <div style="color: #6b7280; line-height: 1.6;">${item.description}</div>
+                </div>
+                
+                <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                    <button style="padding: 10px 20px; background: white; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 14px; color: #6b7280; cursor: pointer;" onclick="closeModal()">
+                        Close
+                    </button>
+                    ${item.action === 'download' ? `
+                        <button style="padding: 10px 20px; background: #2e4aa8; color: white; border: none; border-radius: 6px; font-size: 14px; cursor: pointer;" onclick="downloadData('${item.id}')">
+                            Download
+                        </button>
+                    ` : ''}
+                </div>
+            </div>
+        `;
+        
+        showModal(modalContent, item.title);
+    }
+}
+
+// Utility functions
+function formatDateTime(dateTimeString) {
+    const date = new Date(dateTimeString);
+    return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+}
+
+function showModal(content, title) {
+    // Create modal if it doesn't exist
+    let modal = document.getElementById('modalOverlay');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'modalOverlay';
+        modal.style.cssText = `
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        `;
+        
+        modal.innerHTML = `
+            <div id="modalContent" style="background: white; border-radius: 12px; padding: 0; max-width: 500px; width: 100%; max-height: 80vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);">
+                <div style="padding: 20px 20px 0 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="font-size: 20px; font-weight: 600; color: #1f2a44; margin: 0;" id="modalTitle">${title}</h3>
+                        <button onclick="closeModal()" style="background: none; border: none; font-size: 24px; color: #6b7280; cursor: pointer; padding: 0; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 6px;">
+                            ×
+                        </button>
+                    </div>
+                </div>
+                <div id="modalBody"></div>
+            </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+        // Close modal when clicking outside
+        modal.addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    }
+    
+    // Update modal content
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').innerHTML = content;
+    
+    // Show modal
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    const modal = document.getElementById('modalOverlay');
+    if (modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+}
+</script>
+
+</body>
+</html>

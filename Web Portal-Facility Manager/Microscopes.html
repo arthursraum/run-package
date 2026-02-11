@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microscopes Management - Smartlabs RunPackage</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* BODY */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    color: #1f2a44;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+/* PAGE HEADER */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1f2a44;
+}
+
+.page-subtitle {
+    font-size: 16px;
+    color: #666;
+    margin-top: 8px;
+}
+
+/* SEARCH AND ACTIONS */
+.search-actions {
+    display: flex;
+    gap: 160px;
+    align-items: center; 
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    flex: 1;
+    min-width: 0;
+}
+
+.search-container {
+    position: relative;
+    width: 400px;
+    flex-shrink: 1;
+}
+
+
+.search-bar {
+    width: 100%;
+    padding: 12px 20px 12px 45px;
+    border: 1px solid #cbd5e1;
+    border-radius: 25px;
+    font-size: 14px;
+    background: white;
+    color: #1f2a44;
+    transition: all 0.3s;
+    height: 40px;
+    box-sizing: border-box;
+    line-height: 1;
+}
+
+.search-bar:focus {
+    outline: none;
+    border-color: #2e4aa8;
+    box-shadow: 0 0 0 3px rgba(46, 74, 168, 0.1);
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 16px;
+    pointer-events: none;
+}
+
+/* BUTTONS */
+.button {
+    background: #2e4aa8;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    height: 40px; /* Same height as search */
+    box-sizing: border-box;
+    line-height: 1; /* Reset line height */
+    vertical-align: middle; /* Align properly */
+    margin: 0; /* Reset any margins */
+}
+
+.button:hover {
+    background: #1f357f;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+.button-secondary {
+    background: #6c757d;
+}
+
+.button-secondary:hover {
+    background: #545b62;
+}
+
+.button-danger {
+    background: #dc3545;
+}
+
+.button-danger:hover {
+    background: #c82333;
+}
+
+/* MICROSCOPES GRID */
+.microscopes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 30px;
+}
+
+/* MICROSCOPE CARD */
+.microscope-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.microscope-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border-color: #2e4aa8;
+}
+
+.microscope-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.microscope-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2a44;
+    margin-bottom: 4px;
+}
+
+.microscope-type {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.microscope-status {
+    background: #e9ecef;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #495057;
+    font-weight: 500;
+}
+
+.microscope-status.available {
+    background: #d4edda;
+    color: #155724;
+}
+
+.microscope-status.maintenance {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.microscope-status.offline {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* MICROSCOPE DETAILS */
+.microscope-details {
+    margin: 16px 0;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.detail-label {
+    color: #888;
+    min-width: 100px;
+    font-weight: 500;
+}
+
+.detail-value {
+    color: #495057;
+    flex: 1;
+}
+
+/* MICROSCOPE ACTIONS */
+.microscope-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e9ecef;
+}
+
+.action-button {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    background: white;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.action-button:hover {
+    background: #f8f9fa;
+    border-color: #2e4aa8;
+    color: #2e4aa8;
+}
+
+.action-button.delete:hover {
+    background: #f8d7da;
+    border-color: #dc3545;
+    color: #dc3545;
+}
+
+/* ADD MICROSCOPE FORM */
+.add-microscope-form {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 30px;
+    margin-top: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.form-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1f2a44;
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #495057;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+    color: #1f2a44;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #2e4aa8;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(46, 74, 168, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* STATUS MESSAGE */
+.status-message {
+    padding: 14px 20px;
+    border-radius: 6px;
+    margin: 20px 0;
+    display: none;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.status-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.status-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* NO RESULTS */
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+}
+
+.no-results-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+.modal-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1f2a44;
+    margin-bottom: 10px;
+}
+
+.modal-message {
+    color: #666;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 16px;
+        margin: 20px auto;
+    }
+    
+    .topnav {
+        padding: 12px 16px;
+    }
+    
+    .menu {
+        gap: 8px;
+    }
+    
+    .menu a {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+    
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+    
+    .search-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .search-container {
+        width: 100%;
+    }
+    
+    .microscopes-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Top Navigation -->
+<div class="topnav">
+    <div class="logo">Smartlabs RunPackage</div>
+    <div class="menu">
+        <a href="Dashboard.html">Dashboard</a>
+        <a href="Projects.html">Projects</a>
+        <a href="Users.html">Users</a>
+        <a href="Microscopes.html" class="active">Microscopes</a>
+        <a href="Experiments.html">Experiments</a>
+        <a href="CreateUser.html">+ Create New User</a>
+        <a href="CreateProject.html">+ Create New Project</a>
+    </div>
+    <div class="user-badge">Facility Manager</div>
+</div>
+
+<div class="container">
+    <div class="page-header">
+        <div>
+            <div class="page-title">Microscopes Management</div>
+            <div class="page-subtitle">Manage all microscopy equipment in the facility</div>
+        </div>
+        <div class="search-actions">
+            <div class="search-container">
+                <div class="search-icon">🔍</div>
+                <input type="text" id="microscopeSearch" class="search-bar" placeholder="Search microscopes...">
+            </div>
+            <button class="button" onclick="toggleAddForm()">
+                <span>+</span> Add Microscope
+            </button>
+        </div>
+    </div>
+
+    <div id="microscopesList" class="microscopes-grid">
+        <!-- Microscopes will be dynamically loaded here -->
+    </div>
+
+    <div id="noResults" class="no-results" style="display: none;">
+        <div class="no-results-icon">🔬</div>
+        <h3>No microscopes found</h3>
+        <p>Try adjusting your search terms or add a new microscope.</p>
+    </div>
+
+    <!-- Add Microscope Form -->
+    <div id="addMicroscopeForm" class="add-microscope-form" style="display: none;">
+        <div class="form-title">Add New Microscope</div>
+        <form id="newMicroscopeForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="microscopeName">Microscope Name *</label>
+                    <input type="text" id="microscopeName" placeholder="e.g., Confocal LSM900" required>
+                </div>
+                <div class="form-group">
+                    <label for="microscopeType">Microscope Type *</label>
+                    <select id="microscopeType" required>
+						<option value="">Select type</option>
+						<option value="Confocal">Confocal (ZEISS LSM series)</option>
+						<option value="Widefield">Widefield (ZEISS Axio series)</option>
+						<option value="Super-resolution">Super-resolution (ZEISS Elyra)</option>
+						<option value="Light Sheet">Light Sheet (ZEISS Lightsheet)</option>
+						<option value="Fluorescence">Fluorescence</option>
+						<option value="Inverted">Inverted</option>
+						<option value="Upright">Upright</option>
+						<option value="Stereomicroscope">Stereomicroscope</option>
+						<option value="Live Cell Imaging">Live Cell Imaging</option>
+					</select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="manufacturer">Manufacturer</label>
+                    <input type="text" id="manufacturer" placeholder="e.g., Zeiss, Leica, Nikon">
+                </div>
+                <div class="form-group">
+                    <label for="model">Model</label>
+                    <input type="text" id="model" placeholder="e.g., LSM 900, Axio Observer">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="location">Location *</label>
+                    <input type="text" id="location" placeholder="e.g., Room 101, Building A" required>
+                </div>
+                <div class="form-group">
+                    <label for="status">Status *</label>
+                    <select id="status" required>
+                        <option value="available">Available</option>
+                        <option value="maintenance">Under Maintenance</option>
+                        <option value="offline">Offline</option>
+                        <option value="reserved">Reserved</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" placeholder="Add details about the microscope specifications, capabilities, etc."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="resolution">Maximum Resolution</label>
+                <input type="text" id="resolution" placeholder="e.g., 2048x2048 pixels, 0.2 μm">
+            </div>
+
+            <div class="form-group">
+                <label for="calibrationDate">Last Calibration Date</label>
+                <input type="date" id="calibrationDate">
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 24px;">
+                <button type="submit" class="button">
+                    <span>✓</span> Add Microscope
+                </button>
+                <button type="button" class="button button-secondary" onclick="toggleAddForm()">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div id="statusMessage" class="status-message"></div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div id="deleteModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-title">Delete Microscope</div>
+        <div class="modal-message" id="deleteModalMessage">
+            Are you sure you want to delete this microscope? This action cannot be undone.
+        </div>
+        <div class="modal-actions">
+            <button class="button button-secondary" onclick="closeModal()">Cancel</button>
+            <button class="button button-danger" onclick="confirmDelete()">Delete</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Sample microscope data
+// Sample microscope data - All ZEISS microscopes
+let microscopes = [
+    {
+        id: 1,
+        name: "ZEISS LSM 900",
+        type: "Confocal",
+        manufacturer: "ZEISS",
+        model: "LSM 900",
+        location: "Imaging Room 101",
+        status: "available",
+        description: "ZEISS LSM 900 with Airyscan 2 detector. High-resolution confocal microscope ideal for live cell imaging.",
+        resolution: "2048x2048 pixels, 0.2 μm",
+        calibrationDate: "2024-01-15",
+        lastUsed: "2024-02-10",
+        created: "2023-06-15"
+    },
+    {
+        id: 2,
+        name: "ZEISS Axio Observer 7",
+        type: "Widefield",
+        manufacturer: "ZEISS",
+        model: "Axio Observer 7",
+        location: "Main Lab",
+        status: "available",
+        description: "ZEISS inverted microscope for cell culture observation. Equipped with DIC and phase contrast.",
+        resolution: "1388x1040 pixels, 0.4 μm",
+        calibrationDate: "2024-01-10",
+        lastUsed: "2024-02-12",
+        created: "2022-11-20"
+    },
+    {
+        id: 3,
+        name: "ZEISS Axio Imager",
+        type: "Fluorescence",
+        manufacturer: "ZEISS",
+        model: "Axio Imager M2",
+        location: "Room 203",
+        status: "maintenance",
+        description: "ZEISS upright fluorescence microscope for materials and life science research.",
+        resolution: "1920x1200 pixels, 0.3 μm",
+        calibrationDate: "2023-12-20",
+        lastUsed: "2024-02-05",
+        created: "2021-03-10"
+    },
+    {
+        id: 4,
+        name: "ZEISS Elyra 7",
+        type: "Super-resolution",
+        manufacturer: "ZEISS",
+        model: "Elyra 7",
+        location: "Advanced Imaging Suite",
+        status: "available",
+        description: "ZEISS super-resolution microscope with Lattice SIM². Capable of 60 nm resolution.",
+        resolution: "4096x4096 pixels, 0.1 μm",
+        calibrationDate: "2024-02-01",
+        lastUsed: "2024-02-15",
+        created: "2023-09-05"
+    },
+    {
+        id: 5,
+        name: "ZEISS Lightsheet 7",
+        type: "Light Sheet",
+        manufacturer: "ZEISS",
+        model: "Lightsheet 7",
+        location: "Developmental Biology Lab",
+        status: "available",
+        description: "ZEISS light sheet microscope for gentle, fast 3D imaging of large samples.",
+        resolution: "2048x2048 pixels, 0.5 μm",
+        calibrationDate: "2024-01-30",
+        lastUsed: "2024-02-08",
+        created: "2022-05-15"
+    },
+    {
+        id: 6,
+        name: "ZEISS Cell Observer",
+        type: "Live Cell Imaging",
+        manufacturer: "ZEISS",
+        model: "Cell Observer",
+        location: "Cell Culture Facility",
+        status: "offline",
+        description: "ZEISS automated live cell imaging system with environmental control. Currently offline for upgrades.",
+        resolution: "1920x1080 pixels, 0.4 μm",
+        calibrationDate: "2023-11-15",
+        lastUsed: "2024-01-20",
+        created: "2020-08-10"
+    },
+    {
+        id: 7,
+        name: "ZEISS SteREO Discovery",
+        type: "Stereomicroscope",
+        manufacturer: "ZEISS",
+        model: "SteREO Discovery.V8",
+        location: "Dissection Room",
+        status: "available",
+        description: "ZEISS high-resolution stereomicroscope for dissection and documentation.",
+        resolution: "5120x3840 pixels, 5 μm",
+        calibrationDate: "2024-01-05",
+        lastUsed: "2024-02-14",
+        created: "2021-10-20"
+    },
+    {
+        id: 8,
+        name: "ZEISS Primostar",
+        type: "Inverted",
+        manufacturer: "ZEISS",
+        model: "Primostar 3",
+        location: "Teaching Lab",
+        status: "available",
+        description: "ZEISS entry-level inverted microscope for education and routine applications.",
+        resolution: "1280x1024 pixels, 0.8 μm",
+        calibrationDate: "2024-01-25",
+        lastUsed: "2024-02-13",
+        created: "2023-02-15"
+    }
+];
+
+// DOM Elements
+const microscopeSearch = document.getElementById('microscopeSearch');
+const microscopesList = document.getElementById('microscopesList');
+const noResults = document.getElementById('noResults');
+const addMicroscopeForm = document.getElementById('addMicroscopeForm');
+const newMicroscopeForm = document.getElementById('newMicroscopeForm');
+const deleteModal = document.getElementById('deleteModal');
+const deleteModalMessage = document.getElementById('deleteModalMessage');
+
+let microscopeToDelete = null;
+
+// Function to render microscopes
+function renderMicroscopes(microscopeArray) {
+    microscopesList.innerHTML = '';
+    
+    if (microscopeArray.length === 0) {
+        noResults.style.display = 'block';
+        return;
+    }
+    
+    noResults.style.display = 'none';
+    
+    microscopeArray.forEach(microscope => {
+        const microscopeCard = document.createElement('div');
+        microscopeCard.className = 'microscope-card';
+        
+        // Format dates
+        const calibrationDate = microscope.calibrationDate ? 
+            new Date(microscope.calibrationDate).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            }) : 'Not calibrated';
+        
+        const lastUsed = microscope.lastUsed ? 
+            new Date(microscope.lastUsed).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            }) : 'Never used';
+        
+        // Status badge color
+        let statusClass = 'microscope-status';
+        if (microscope.status === 'available') statusClass += ' available';
+        else if (microscope.status === 'maintenance') statusClass += ' maintenance';
+        else if (microscope.status === 'offline') statusClass += ' offline';
+        
+        let statusText = microscope.status.charAt(0).toUpperCase() + microscope.status.slice(1);
+        
+        microscopeCard.innerHTML = `
+            <div class="microscope-header">
+                <div>
+                    <div class="microscope-name">${microscope.name}</div>
+                    <div class="microscope-type">${microscope.type} Microscope</div>
+                </div>
+                <div class="${statusClass}">${statusText}</div>
+            </div>
+            
+            <div class="microscope-details">
+                <div class="detail-row">
+                    <span class="detail-label">Manufacturer:</span>
+                    <span class="detail-value">${microscope.manufacturer || 'Not specified'}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Model:</span>
+                    <span class="detail-value">${microscope.model || 'Not specified'}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Location:</span>
+                    <span class="detail-value">${microscope.location}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Resolution:</span>
+                    <span class="detail-value">${microscope.resolution || 'Not specified'}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Last Calibration:</span>
+                    <span class="detail-value">${calibrationDate}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Last Used:</span>
+                    <span class="detail-value">${lastUsed}</span>
+                </div>
+            </div>
+            
+            ${microscope.description ? `
+                <div style="font-size: 13px; color: #666; margin: 12px 0; line-height: 1.5; padding: 10px; background: #f8f9fa; border-radius: 6px;">
+                    ${microscope.description}
+                </div>
+            ` : ''}
+            
+            <div class="microscope-actions">
+                <button class="action-button" onclick="editMicroscope(${microscope.id})">
+                    <span>✏️</span> Edit
+                </button>
+                <button class="action-button delete" onclick="showDeleteModal(${microscope.id}, '${microscope.name}')">
+                    <span>🗑️</span> Delete
+                </button>
+            </div>
+        `;
+        
+        microscopesList.appendChild(microscopeCard);
+    });
+}
+
+// Function to toggle add microscope form
+function toggleAddForm() {
+    if (addMicroscopeForm.style.display === 'none') {
+        addMicroscopeForm.style.display = 'block';
+        // Reset form
+        newMicroscopeForm.reset();
+        // Scroll to form
+        addMicroscopeForm.scrollIntoView({ behavior: 'smooth' });
+    } else {
+        addMicroscopeForm.style.display = 'none';
+    }
+}
+
+// Function to add new microscope
+newMicroscopeForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const newMicroscope = {
+        id: microscopes.length > 0 ? Math.max(...microscopes.map(m => m.id)) + 1 : 1,
+        name: document.getElementById('microscopeName').value.trim(),
+        type: document.getElementById('microscopeType').value,
+        manufacturer: document.getElementById('manufacturer').value.trim(),
+        model: document.getElementById('model').value.trim(),
+        location: document.getElementById('location').value.trim(),
+        status: document.getElementById('status').value,
+        description: document.getElementById('description').value.trim(),
+        resolution: document.getElementById('resolution').value.trim(),
+        calibrationDate: document.getElementById('calibrationDate').value,
+        lastUsed: null,
+        created: new Date().toISOString().split('T')[0]
+    };
+    
+    // Basic validation
+    if (!newMicroscope.name) {
+        showStatus('Please enter a microscope name.', 'error');
+        return;
+    }
+    
+    if (!newMicroscope.type) {
+        showStatus('Please select a microscope type.', 'error');
+        return;
+    }
+    
+    if (!newMicroscope.location) {
+        showStatus('Please enter a location.', 'error');
+        return;
+    }
+    
+    // Add to microscopes array
+    microscopes.push(newMicroscope);
+    
+    // Show success message
+    showStatus(`Microscope "${newMicroscope.name}" added successfully!`, 'success');
+    
+    // Reset form and hide it
+    newMicroscopeForm.reset();
+    addMicroscopeForm.style.display = 'none';
+    
+    // Re-render microscopes list
+    renderMicroscopes(microscopes);
+    
+    // Clear search
+    microscopeSearch.value = '';
+    
+    console.log("New microscope added:", newMicroscope);
+});
+
+// Function to edit microscope
+function editMicroscope(id) {
+    const microscope = microscopes.find(m => m.id === id);
+    if (microscope) {
+        // Pre-fill the form with microscope data
+        document.getElementById('microscopeName').value = microscope.name;
+        document.getElementById('microscopeType').value = microscope.type;
+        document.getElementById('manufacturer').value = microscope.manufacturer || '';
+        document.getElementById('model').value = microscope.model || '';
+        document.getElementById('location').value = microscope.location;
+        document.getElementById('status').value = microscope.status;
+        document.getElementById('description').value = microscope.description || '';
+        document.getElementById('resolution').value = microscope.resolution || '';
+        document.getElementById('calibrationDate').value = microscope.calibrationDate || '';
+        
+        // Change form to edit mode
+        const formTitle = addMicroscopeForm.querySelector('.form-title');
+        formTitle.textContent = `Edit Microscope: ${microscope.name}`;
+        
+        // Change submit button text
+        const submitButton = newMicroscopeForm.querySelector('button[type="submit"]');
+        submitButton.innerHTML = '<span>✓</span> Save Changes';
+        
+        // Show form
+        addMicroscopeForm.style.display = 'block';
+        addMicroscopeForm.scrollIntoView({ behavior: 'smooth' });
+        
+        // Update form submission for editing
+        newMicroscopeForm.onsubmit = function(e) {
+            e.preventDefault();
+            
+            // Update microscope data
+            microscope.name = document.getElementById('microscopeName').value.trim();
+            microscope.type = document.getElementById('microscopeType').value;
+            microscope.manufacturer = document.getElementById('manufacturer').value.trim();
+            microscope.model = document.getElementById('model').value.trim();
+            microscope.location = document.getElementById('location').value.trim();
+            microscope.status = document.getElementById('status').value;
+            microscope.description = document.getElementById('description').value.trim();
+            microscope.resolution = document.getElementById('resolution').value.trim();
+            microscope.calibrationDate = document.getElementById('calibrationDate').value;
+            
+            // Show success message
+            showStatus(`Microscope "${microscope.name}" updated successfully!`, 'success');
+            
+            // Reset form to add mode and hide it
+            resetFormToAddMode();
+            addMicroscopeForm.style.display = 'none';
+            
+            // Re-render microscopes list
+            renderMicroscopes(microscopes);
+            
+            console.log("Microscope updated:", microscope);
+        };
+    }
+}
+
+// Function to reset form to add mode
+function resetFormToAddMode() {
+    newMicroscopeForm.reset();
+    const formTitle = addMicroscopeForm.querySelector('.form-title');
+    formTitle.textContent = 'Add New Microscope';
+    const submitButton = newMicroscopeForm.querySelector('button[type="submit"]');
+    submitButton.innerHTML = '<span>✓</span> Add Microscope';
+    newMicroscopeForm.onsubmit = null;
+    newMicroscopeForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const newMicroscope = {
+            id: microscopes.length > 0 ? Math.max(...microscopes.map(m => m.id)) + 1 : 1,
+            name: document.getElementById('microscopeName').value.trim(),
+            type: document.getElementById('microscopeType').value,
+            manufacturer: document.getElementById('manufacturer').value.trim(),
+            model: document.getElementById('model').value.trim(),
+            location: document.getElementById('location').value.trim(),
+            status: document.getElementById('status').value,
+            description: document.getElementById('description').value.trim(),
+            resolution: document.getElementById('resolution').value.trim(),
+            calibrationDate: document.getElementById('calibrationDate').value,
+            lastUsed: null,
+            created: new Date().toISOString().split('T')[0]
+        };
+        
+        if (!newMicroscope.name || !newMicroscope.type || !newMicroscope.location) {
+            showStatus('Please fill all required fields.', 'error');
+            return;
+        }
+        
+        microscopes.push(newMicroscope);
+        showStatus(`Microscope "${newMicroscope.name}" added successfully!`, 'success');
+        newMicroscopeForm.reset();
+        addMicroscopeForm.style.display = 'none';
+        renderMicroscopes(microscopes);
+        microscopeSearch.value = '';
+    });
+}
+
+// Function to show delete confirmation modal
+function showDeleteModal(id, name) {
+    microscopeToDelete = id;
+    deleteModalMessage.innerHTML = `Are you sure you want to delete the microscope "<strong>${name}</strong>"?<br><br>This action cannot be undone and will remove the microscope from all projects.`;
+    deleteModal.style.display = 'flex';
+}
+
+// Function to close modal
+function closeModal() {
+    deleteModal.style.display = 'none';
+    microscopeToDelete = null;
+}
+
+// Function to confirm deletion
+function confirmDelete() {
+    if (microscopeToDelete) {
+        const microscopeIndex = microscopes.findIndex(m => m.id === microscopeToDelete);
+        if (microscopeIndex !== -1) {
+            const deletedMicroscope = microscopes[microscopeIndex];
+            microscopes.splice(microscopeIndex, 1);
+            
+            showStatus(`Microscope "${deletedMicroscope.name}" deleted successfully!`, 'success');
+            renderMicroscopes(microscopes);
+            closeModal();
+            
+            console.log("Microscope deleted:", deletedMicroscope);
+        }
+    }
+}
+
+// Search functionality
+microscopeSearch.addEventListener('input', () => {
+    const query = microscopeSearch.value.toLowerCase().trim();
+    
+    if (query === '') {
+        renderMicroscopes(microscopes);
+        return;
+    }
+    
+    const filteredMicroscopes = microscopes.filter(microscope => 
+        microscope.name.toLowerCase().includes(query) ||
+        microscope.type.toLowerCase().includes(query) ||
+        microscope.manufacturer?.toLowerCase().includes(query) ||
+        microscope.model?.toLowerCase().includes(query) ||
+        microscope.location.toLowerCase().includes(query) ||
+        microscope.description?.toLowerCase().includes(query)
+    );
+    
+    renderMicroscopes(filteredMicroscopes);
+});
+
+// Status message display
+function showStatus(message, type) {
+    const statusElement = document.getElementById('statusMessage');
+    statusElement.innerHTML = message;
+    statusElement.className = `status-message status-${type}`;
+    statusElement.style.display = 'block';
+    
+    // Auto-hide messages after 5 seconds
+    setTimeout(() => {
+        statusElement.style.display = 'none';
+    }, 5000);
+}
+
+// Close modal when clicking outside
+window.addEventListener('click', (e) => {
+    if (e.target === deleteModal) {
+        closeModal();
+    }
+});
+
+// Initialize with all microscopes
+renderMicroscopes(microscopes);
+
+// Add keyboard shortcut for search focus
+document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+        e.preventDefault();
+        microscopeSearch.focus();
+    }
+    
+    // Escape key closes modal
+    if (e.key === 'Escape' && deleteModal.style.display === 'flex') {
+        closeModal();
+    }
+});
+</script>
+
+</body>
+</html>

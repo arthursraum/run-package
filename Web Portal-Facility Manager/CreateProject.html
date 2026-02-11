@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create New Project - Smartlabs RunPackage</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* BODY */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    color: #1f2a44;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* HEADINGS */
+.page-header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1f2a44;
+    margin-bottom: 8px;
+}
+
+.page-subtitle {
+    font-size: 16px;
+    color: #6b7280;
+}
+
+h2 {
+    color: #2e4aa8;
+    margin-bottom: 10px;
+}
+h3 {
+    color: #2e4aa8;
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+h4 {
+    color: #1f2a44;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* BUTTONS */
+.button {
+    background: linear-gradient(135deg, #2e4aa8, #4f6cd4);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 120px;
+}
+
+.button:hover {
+    background: linear-gradient(135deg, #1f357f, #3a56b8);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(46, 74, 168, 0.2);
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+.button-secondary {
+    background: #6c757d;
+}
+
+.button-secondary:hover {
+    background: #545b62;
+}
+
+/* FORM STYLES */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    display: block;
+    color: #374151;
+}
+
+.required::after {
+    content: " *";
+    color: #dc2626;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+/* INPUTS */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="date"],
+textarea,
+select {
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: all 0.2s;
+    background: white;
+    color: #1f2a44;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="url"]:focus,
+input[type="date"]:focus,
+textarea:focus,
+select:focus {
+    border-color: #2e4aa8;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(46, 74, 168, 0.1);
+}
+
+select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%231f2a44' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+/* CHECKBOXES */
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    padding: 6px 0;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 12px;
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #2e4aa8;
+}
+
+.checkbox-group label {
+    margin: 0;
+    font-weight: 400;
+    line-height: 1.5;
+    flex: 1;
+    cursor: pointer;
+    color: #495057;
+}
+
+/* TOOLTIP */
+.tooltip {
+    display: inline-block;
+    background: #2e4aa8;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    text-align: center;
+    line-height: 18px;
+    font-size: 12px;
+    margin-left: 8px;
+    cursor: help;
+    position: relative;
+    flex-shrink: 0;
+    font-weight: bold;
+}
+
+.tooltiptext {
+    visibility: hidden;
+    width: 240px;
+    background-color: #1f2a44;
+    color: #fff;
+    text-align: left;
+    border-radius: 6px;
+    padding: 10px 14px;
+    position: absolute;
+    z-index: 1000;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-size: 12px;
+    line-height: 1.5;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.tooltiptext::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #1f2a44 transparent transparent transparent;
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* SEARCHABLE DROPDOWN */
+.search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.search-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+    min-height: 44px;
+    padding: 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: white;
+    align-items: center;
+}
+
+.selected-tag {
+    background: linear-gradient(135deg, #2e4aa8, #4f6cd4);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 13px;
+    height: 28px;
+    gap: 6px;
+    font-weight: 500;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.selected-tag span {
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 1;
+    margin-left: 4px;
+}
+
+.selected-tag span:hover {
+    opacity: 0.8;
+}
+
+.search-input {
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: all 0.2s;
+    flex: 1;
+    min-width: 200px;
+}
+
+.search-input:focus {
+    border-color: #2e4aa8;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(46, 74, 168, 0.1);
+}
+
+/* SUGGESTIONS DROPDOWN */
+.suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    list-style: none;
+    margin: 4px 0 0 0;
+    padding: 0;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: white;
+    max-height: 250px;
+    overflow-y: auto;
+    display: none;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.suggestions li {
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.suggestions li:last-child {
+    border-bottom: none;
+}
+
+.suggestions li:hover {
+    background: #2e4aa8;
+    color: white;
+}
+
+.suggestions li.disabled {
+    color: #adb5bd;
+    cursor: not-allowed;
+    background: #f8f9fa;
+}
+
+.suggestions li.disabled:hover {
+    background: #f8f9fa;
+    color: #adb5bd;
+}
+
+/* INFO TEXT */
+.info-text {
+    font-size: 13px;
+    color: #6c757d;
+    margin-top: 4px;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+/* STATUS MESSAGE */
+.status-message {
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    display: none;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.status-success {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.status-error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+/* BUTTON GROUP */
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e9ecef;
+}
+
+/* EXPORT OPTIONS SECTION */
+.export-options {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 15px;
+    background: #f8f9fa;
+}
+
+.export-option-group {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.export-option-group:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.export-option-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.export-option-header h5 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2a44;
+    flex: 1;
+}
+
+.location-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.location-option {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.location-option:hover {
+    border-color: #2e4aa8;
+    background: #f8f9ff;
+}
+
+.location-option input[type="radio"] {
+    margin-right: 10px;
+    accent-color: #2e4aa8;
+}
+
+.location-option label {
+    margin: 0;
+    cursor: pointer;
+    flex: 1;
+}
+
+.location-input {
+    margin-top: 10px;
+    display: none;
+}
+
+.location-input.active {
+    display: block;
+}
+
+/* PROCESSING OPTIONS */
+.processing-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.processing-option {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.processing-option:hover {
+    border-color: #2e4aa8;
+    background: #f8f9ff;
+}
+
+.processing-option input[type="checkbox"] {
+    margin-right: 10px;
+    accent-color: #2e4aa8;
+}
+
+.processing-option label {
+    margin: 0;
+    cursor: pointer;
+    flex: 1;
+}
+
+/* PROJECT SETTINGS SECTION */
+.project-settings-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e9ecef;
+}
+
+/* MICROSCOPE CARDS */
+.microscope-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.microscope-card {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.microscope-card:hover {
+    border-color: #2e4aa8;
+    background: #f0f4ff;
+}
+
+.microscope-name {
+    font-weight: 600;
+    color: #1f2a44;
+    margin-bottom: 4px;
+}
+
+.microscope-type {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+/* BACK BUTTON */
+.back-to-dashboard {
+    margin-bottom: 24px;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.back-button:hover {
+    background: #f8fafc;
+    border-color: #2e4aa8;
+    color: #2e4aa8;
+    transform: translateY(-1px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .container {
+        margin: 20px;
+        padding: 20px;
+    }
+    
+    .topnav {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    
+    .menu {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin-top: 10px;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    .page-title {
+        font-size: 24px;
+    }
+    
+    .page-subtitle {
+        font-size: 14px;
+    }
+    
+    .microscope-cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Top Navigation -->
+<div class="topnav">
+    <div class="logo">Smartlabs RunPackage</div>
+    <div class="menu">
+        <a href="Dashboard.html">Dashboard</a>
+        <a href="Projects.html">Projects</a>
+        <a href="Users.html">Users</a>
+        <a href="Microscopes.html">Microscopes</a>
+        <a href="Experiments.html">Experiments</a>
+        <a href="CreateUser.html">+ Create New User</a>
+        <a href="CreateProject.html" class="active">+ Create New Project</a>
+    </div>
+    <div class="user-badge">Facility Manager</div>
+</div>
+
+<div class="container">
+    <!-- Back to Dashboard Button -->
+    <div class="back-to-dashboard">
+        <button class="back-button" onclick="location.href='Dashboard.html'">
+            <span>←</span> Back to Dashboard
+        </button>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1 class="page-title">Create New Project</h1>
+        <p class="page-subtitle">Set up a new microscopy research project</p>
+    </div>
+
+    <form id="createProjectForm">
+        <h2>Project Details</h2>
+        <div class="info-text">Enter basic information about the new project</div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="projectName" class="required">Project Name</label>
+                <input type="text" id="projectName" placeholder="e.g., Tumor Cell Migration Study" required>
+                <div class="info-text">Choose a descriptive name that clearly identifies the project</div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="projectDesc" class="required">Project Description</label>
+            <textarea id="projectDesc" placeholder="Describe the project objectives, methodology, and expected outcomes..." required></textarea>
+            <div class="info-text">Provide enough detail for team members to understand the project scope</div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="projectLead" class="required">Project Lead</label>
+                <input type="text" id="projectLead" placeholder="e.g., Dr. Maria Garcia" required>
+                <div class="info-text">Primary researcher responsible for the project</div>
+            </div>
+
+            <div class="form-group">
+                <label for="projectDepartment">Department / Lab</label>
+                <input type="text" id="projectDepartment" placeholder="e.g., Oncology Research, Cell Biology Lab">
+                <div class="info-text">Department or laboratory where the project is based</div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="projectFunding">Funding Source</label>
+                <input type="text" id="projectFunding" placeholder="e.g., NIH Grant #R01CA123456, Internal Funding">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="projectStart">Project Start Date</label>
+                <input type="date" id="projectStart">
+            </div>
+
+            <div class="form-group">
+                <label for="projectEnd">Expected End Date</label>
+                <input type="date" id="projectEnd">
+            </div>
+        </div>
+
+        <h3>Microscope Assignment</h3>
+        
+        <div class="form-group">
+            <label class="required">Select Microscopes</label>
+            <div class="info-text">Add microscopes that will be used in this project. Start typing to see available options.</div>
+            <div class="search-wrapper">
+                <div id="projectMicroscopeContainer" class="search-container">
+                    <!-- Selected microscopes will appear here -->
+                </div>
+                <input type="text" id="microscopeInput" class="search-input" placeholder="Type microscope name to add..." autocomplete="off">
+                <ul id="microscopeSuggestions" class="suggestions"></ul>
+            </div>
+            
+            <!-- Available Microscopes -->
+            <div class="microscope-cards">
+                <div class="microscope-card">
+                    <div class="microscope-name">ZEISS LSM 900</div>
+                    <div class="microscope-type">Confocal Microscope</div>
+                </div>
+                <div class="microscope-card">
+                    <div class="microscope-name">ZEISS Axio Observer 7</div>
+                    <div class="microscope-type">Widefield Microscope</div>
+                </div>
+                <div class="microscope-card">
+                    <div class="microscope-name">ZEISS Elyra 7</div>
+                    <div class="microscope-type">Super-resolution</div>
+                </div>
+                <div class="microscope-card">
+                    <div class="microscope-name">ZEISS Lightsheet 7</div>
+                    <div class="microscope-type">Light Sheet</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Settings Section -->
+        <div class="project-settings-section">
+            <h3>Project Settings</h3>
+            <div class="info-text">These settings will apply to all users working on this project</div>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="projectAutoSave" checked>
+                <label for="projectAutoSave">
+                    Auto-save acquisitions
+                    <span class="tooltip">?
+                        <span class="tooltiptext">Automatically save acquisitions as they are made without asking for confirmation.</span>
+                    </span>
+                </label>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="projectRequirePopup" checked>
+                <label for="projectRequirePopup">
+                    Require operator popup after acquisition
+                    <span class="tooltip">?
+                        <span class="tooltiptext">Prompt the operator after each acquisition to confirm or modify settings.</span>
+                    </span>
+                </label>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="projectPreviewImages" checked>
+                <label for="projectPreviewImages">
+                    Generate image preview
+                    <span class="tooltip">?
+                        <span class="tooltiptext">Create a small preview image for each acquisition automatically.</span>
+                    </span>
+                </label>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="projectShareExperiment">
+                <label for="projectShareExperiment">
+                    Allow sharing experiment with other users
+                    <span class="tooltip">?
+                        <span class="tooltiptext">Enable users to share experiments with other project members.</span>
+                    </span>
+                </label>
+            </div>
+
+            <h3>Export Options</h3>
+            <div class="info-text">Configure how data is exported from this project</div>
+            
+            <div class="export-options">
+                <div class="export-option-group">
+                    <div class="export-option-header">
+                        <h5>Omero Export</h5>
+                        <input type="checkbox" id="projectOmeroExport" class="export-toggle">
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="projectOmeroAutoSync">
+                        <label for="projectOmeroAutoSync">
+                            Auto-sync with Omero
+                            <span class="tooltip">?
+                                <span class="tooltiptext">Automatically synchronize acquisitions with Omero server</span>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectOmeroServer">Omero Server URL:</label>
+                        <input type="url" id="projectOmeroServer" placeholder="https://omeroserver.example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="projectOmeroAPIKey">API Key:</label>
+                        <input type="text" id="projectOmeroAPIKey" placeholder="Enter Omero API key">
+                    </div>
+                </div>
+
+                <div class="export-option-group">
+                    <div class="export-option-header">
+                        <h5>Google Drive Export</h5>
+                        <input type="checkbox" id="projectDriveExport" class="export-toggle">
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="projectDriveAutoUpload">
+                        <label for="projectDriveAutoUpload">
+                            Auto-upload to Drive
+                            <span class="tooltip">?
+                                <span class="tooltiptext">Automatically upload acquisitions to Google Drive</span>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectDriveFolderID">Drive Folder ID:</label>
+                        <input type="text" id="projectDriveFolderID" placeholder="Enter Google Drive folder ID">
+                    </div>
+                </div>
+
+                <div class="export-option-group">
+                    <div class="export-option-header">
+                        <h5>Local/Network Storage</h5>
+                        <input type="checkbox" id="projectLocalExport" class="export-toggle" checked>
+                    </div>
+                    <div class="location-options">
+                        <div class="location-option">
+                            <input type="radio" id="projectLocationLocal" name="projectStorageLocation" value="local" checked>
+                            <label for="projectLocationLocal">Local Computer Storage</label>
+                        </div>
+                        <div class="location-option">
+                            <input type="radio" id="projectLocationNetwork" name="projectStorageLocation" value="network">
+                            <label for="projectLocationNetwork">Network Drive</label>
+                        </div>
+                        <div class="location-input" id="projectLocalPathInput">
+                            <div class="form-group">
+                                <label for="projectLocalPath">Local Storage Path:</label>
+                                <input type="text" id="projectLocalPath" placeholder="C:\Acquisitions\ or /home/user/acquisitions/" value="C:\Smartlabs\Acquisitions\">
+                            </div>
+                        </div>
+                        <div class="location-input" id="projectNetworkPathInput">
+                            <div class="form-group">
+                                <label for="projectNetworkPath">Network Path:</label>
+                                <input type="text" id="projectNetworkPath" placeholder="\\server\share\ or smb://server/share/">
+                            </div>
+                            <div class="form-group">
+                                <label for="projectNetworkUsername">Username:</label>
+                                <input type="text" id="projectNetworkUsername" placeholder="Network username">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Image Processing</h3>
+            <div class="info-text">Select which image processing tools are available for this project</div>
+            
+            <div class="processing-options">
+                <div class="processing-option">
+                    <input type="checkbox" id="projectProcessArivis">
+                    <label for="projectProcessArivis">
+                        Arivis Processing
+                        <span class="tooltip">?
+                            <span class="tooltiptext">Enable advanced 3D image processing with Arivis</span>
+                        </span>
+                    </label>
+                </div>
+                <div class="processing-option">
+                    <input type="checkbox" id="projectProcessImageJ" checked>
+                    <label for="projectProcessImageJ">
+                        ImageJ/Fiji Processing
+                        <span class="tooltip">?
+                            <span class="tooltiptext">Enable basic image processing with ImageJ/Fiji macros</span>
+                        </span>
+                    </label>
+                </div>
+                <div class="processing-option">
+                    <input type="checkbox" id="projectProcessIlastic">
+                    <label for="projectProcessIlastic">
+                        Ilastic Cloud Processing
+                        <span class="tooltip">?
+                            <span class="tooltiptext">Enable cloud-based image analysis with Ilastic</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button type="submit" class="button">
+                <span>📁</span> Create Project
+            </button>
+            <button type="button" class="button button-secondary" onclick="location.href='Dashboard.html'">
+                Cancel
+            </button>
+        </div>
+        
+        <div id="statusMessage" class="status-message"></div>
+    </form>
+</div>
+
+<script>
+// Available microscopes (all ZEISS)
+const availableMicroscopes = [
+    "ZEISS LSM 900",
+    "ZEISS Axio Observer 7", 
+    "ZEISS Axio Imager M2",
+    "ZEISS Elyra 7",
+    "ZEISS Lightsheet 7",
+    "ZEISS Cell Observer",
+    "ZEISS SteREO Discovery.V8",
+    "ZEISS Primostar 3"
+];
+
+// DOM Elements
+const microscopeInput = document.getElementById('microscopeInput');
+const microscopeContainer = document.getElementById('projectMicroscopeContainer');
+const microscopeSuggestions = document.getElementById('microscopeSuggestions');
+const statusMessage = document.getElementById('statusMessage');
+let selectedMicroscopes = [];
+
+// Initialize everything when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize export toggle functionality
+    initExportToggles();
+    initStorageLocation();
+    
+    // Initialize date fields with today's date
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('projectStart').value = today;
+    
+    // Set default end date to 6 months from now
+    const sixMonthsFromNow = new Date();
+    sixMonthsFromNow.setMonth(sixMonthsFromNow.getMonth() + 6);
+    document.getElementById('projectEnd').value = sixMonthsFromNow.toISOString().split('T')[0];
+    
+    // Add sample microscopes for convenience
+    setTimeout(() => {
+        addMicroscope("ZEISS LSM 900");
+        addMicroscope("ZEISS Axio Observer 7");
+    }, 500);
+});
+
+// Initialize export toggle functionality
+function initExportToggles() {
+    const exportToggles = document.querySelectorAll('.export-toggle');
+    
+    exportToggles.forEach(toggle => {
+        toggle.addEventListener('change', function() {
+            const parentGroup = this.closest('.export-option-group');
+            const inputs = parentGroup.querySelectorAll('input:not(.export-toggle), select, textarea');
+            
+            if (this.checked) {
+                inputs.forEach(input => {
+                    input.disabled = false;
+                    input.parentElement.style.opacity = '1';
+                });
+            } else {
+                inputs.forEach(input => {
+                    input.disabled = true;
+                    input.parentElement.style.opacity = '0.6';
+                });
+            }
+        });
+        
+        // Trigger initial state
+        toggle.dispatchEvent(new Event('change'));
+    });
+}
+
+// Initialize storage location functionality
+function initStorageLocation() {
+    const locationRadios = document.querySelectorAll('input[name="projectStorageLocation"]');
+    const localPathInput = document.getElementById('projectLocalPathInput');
+    const networkPathInput = document.getElementById('projectNetworkPathInput');
+    
+    function updateLocationInputs() {
+        const selectedValue = document.querySelector('input[name="projectStorageLocation"]:checked').value;
+        
+        if (selectedValue === 'local') {
+            localPathInput.classList.add('active');
+            networkPathInput.classList.remove('active');
+        } else {
+            localPathInput.classList.remove('active');
+            networkPathInput.classList.add('active');
+        }
+    }
+    
+    locationRadios.forEach(radio => {
+        radio.addEventListener('change', updateLocationInputs);
+    });
+    
+    // Set initial state
+    updateLocationInputs();
+}
+
+// Filter microscope suggestions
+microscopeInput.addEventListener('input', () => {
+    const query = microscopeInput.value.toLowerCase();
+    microscopeSuggestions.innerHTML = '';
+    
+    if (!query) {
+        microscopeSuggestions.style.display = 'none';
+        return;
+    }
+    
+    let hasResults = false;
+    availableMicroscopes.forEach(microscope => {
+        if (microscope.toLowerCase().includes(query)) {
+            const li = document.createElement('li');
+            
+            // Check if microscope is already selected
+            const isSelected = selectedMicroscopes.some(m => m === microscope);
+            
+            if (isSelected) {
+                li.classList.add('disabled');
+                li.innerHTML = `
+                    ${microscope}
+                    <small style="float:right; color:#666;">✓ Added</small>
+                `;
+            } else {
+                li.textContent = microscope;
+                li.onclick = () => addMicroscope(microscope);
+            }
+            
+            microscopeSuggestions.appendChild(li);
+            hasResults = true;
+        }
+    });
+    
+    if (!hasResults) {
+        const li = document.createElement('li');
+        li.classList.add('disabled');
+        li.textContent = 'No microscopes found';
+        microscopeSuggestions.appendChild(li);
+    }
+    
+    microscopeSuggestions.style.display = 'block';
+});
+
+// Add a microscope to selected list
+function addMicroscope(microscope) {
+    if (selectedMicroscopes.includes(microscope)) {
+        showStatus("This microscope is already added to the project", "error");
+        return;
+    }
+    
+    selectedMicroscopes.push(microscope);
+    
+    // Create tag element
+    const tag = document.createElement('div');
+    tag.className = 'selected-tag';
+    tag.innerHTML = `
+        ${microscope}
+        <span onclick="removeMicroscope('${microscope}')">&times;</span>
+    `;
+    microscopeContainer.appendChild(tag);
+    
+    microscopeInput.value = '';
+    microscopeSuggestions.style.display = 'none';
+    
+    // Show success message
+    showStatus(`Microscope "${microscope}" added to project`, "success");
+}
+
+// Remove a microscope from selected list
+function removeMicroscope(microscope) {
+    selectedMicroscopes = selectedMicroscopes.filter(m => m !== microscope);
+    
+    // Re-render microscope tags
+    microscopeContainer.innerHTML = '';
+    selectedMicroscopes.forEach(microscope => {
+        const tag = document.createElement('div');
+        tag.className = 'selected-tag';
+        tag.innerHTML = `
+            ${microscope}
+            <span onclick="removeMicroscope('${microscope}')">&times;</span>
+        `;
+        microscopeContainer.appendChild(tag);
+    });
+    
+    showStatus(`Microscope "${microscope}" removed from project`, "success");
+}
+
+// Form submission
+document.getElementById('createProjectForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Basic validation
+    const projectName = document.getElementById('projectName').value.trim();
+    const projectDesc = document.getElementById('projectDesc').value.trim();
+    const projectLead = document.getElementById('projectLead').value.trim();
+    
+    if (!projectName) {
+        showStatus("Please enter a project name", "error");
+        document.getElementById('projectName').focus();
+        return;
+    }
+    
+    if (!projectDesc) {
+        showStatus("Please enter a project description", "error");
+        document.getElementById('projectDesc').focus();
+        return;
+    }
+    
+    if (!projectLead) {
+        showStatus("Please enter a project lead", "error");
+        document.getElementById('projectLead').focus();
+        return;
+    }
+    
+    if (selectedMicroscopes.length === 0) {
+        showStatus("Please add at least one microscope to the project", "error");
+        microscopeInput.focus();
+        return;
+    }
+    
+    // Prepare project data with new settings
+    const projectData = {
+        name: projectName,
+        description: projectDesc,
+        lead: projectLead,
+        department: document.getElementById('projectDepartment').value.trim(),
+        funding: document.getElementById('projectFunding').value.trim(),
+        startDate: document.getElementById('projectStart').value,
+        endDate: document.getElementById('projectEnd').value,
+        microscopes: selectedMicroscopes,
+        
+        // Project Settings
+        autoSave: document.getElementById('projectAutoSave').checked,
+        requirePopup: document.getElementById('projectRequirePopup').checked,
+        previewImages: document.getElementById('projectPreviewImages').checked,
+        shareExperiment: document.getElementById('projectShareExperiment').checked,
+        
+        // Export Settings
+        omeroExport: document.getElementById('projectOmeroExport').checked,
+        omeroAutoSync: document.getElementById('projectOmeroAutoSync').checked,
+        omeroServer: document.getElementById('projectOmeroServer').value.trim(),
+        omeroAPIKey: document.getElementById('projectOmeroAPIKey').value.trim(),
+        
+        driveExport: document.getElementById('projectDriveExport').checked,
+        driveAutoUpload: document.getElementById('projectDriveAutoUpload').checked,
+        driveFolderID: document.getElementById('projectDriveFolderID').value.trim(),
+        
+        localExport: document.getElementById('projectLocalExport').checked,
+        storageLocation: document.querySelector('input[name="projectStorageLocation"]:checked').value,
+        localPath: document.getElementById('projectLocalPath').value.trim(),
+        networkPath: document.getElementById('projectNetworkPath').value.trim(),
+        networkUsername: document.getElementById('projectNetworkUsername').value.trim(),
+        
+        // Processing Settings
+        processArivis: document.getElementById('projectProcessArivis').checked,
+        processImageJ: document.getElementById('projectProcessImageJ').checked,
+        processIlastic: document.getElementById('projectProcessIlastic').checked,
+        
+        created: new Date().toISOString().split('T')[0],
+        status: "active",
+        stats: {
+            totalAcquisitions: 0,
+            totalExperiments: 0,
+            activeUsers: 1,
+            completionRate: 0,
+            storageUsed: "0 GB"
+        }
+    };
+    
+    console.log("Creating new project:", projectData);
+    
+    // Show success message
+    const microscopeText = selectedMicroscopes.length === 1 ? '1 microscope' : `${selectedMicroscopes.length} microscopes`;
+    showStatus(`✅ Project "${projectName}" created successfully!<br>
+                • Project Lead: ${projectLead}<br>
+                • ${microscopeText} assigned<br>
+                • Export and processing settings configured<br><br>
+                Redirecting to dashboard in 3 seconds...`, 'success');
+    
+    // Simulate API call delay
+    setTimeout(() => {
+        window.location.href = 'Dashboard.html';
+    }, 3000);
+});
+
+// Show status message
+function showStatus(message, type) {
+    statusMessage.innerHTML = message;
+    statusMessage.className = `status-message status-${type}`;
+    statusMessage.style.display = 'block';
+    
+    // Auto-hide messages after 8 seconds (longer for creation success)
+    setTimeout(() => {
+        statusMessage.style.display = 'none';
+    }, 8000);
+}
+
+// Click outside to close microscope suggestions
+document.addEventListener('click', (e) => {
+    if (!microscopeInput.contains(e.target) && !microscopeSuggestions.contains(e.target)) {
+        microscopeInput.value = '';
+        microscopeSuggestions.style.display = 'none';
+    }
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', function(e) {
+    // Ctrl/Cmd + Enter to submit form
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('createProjectForm').requestSubmit();
+    }
+    
+    // Escape to go back to Dashboard
+    if (e.key === 'Escape') {
+        window.location.href = 'Dashboard.html';
+    }
+});
+
+// Quick add all microscopes
+function quickAddAllMicroscopes() {
+    availableMicroscopes.forEach(microscope => {
+        if (!selectedMicroscopes.includes(microscope)) {
+            addMicroscope(microscope);
+        }
+    });
+}
+</script>
+
+</body>
+</html>
